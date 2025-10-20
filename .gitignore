@@ -210,3 +210,6 @@ __marimo__/
 # Local Data Storage
 data/local/
 .local/
+
+.idea
+.DS_Store
