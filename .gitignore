@@ -213,3 +213,6 @@ data/local/
 
 .idea
 .DS_Store
+
+# Report Folder
+report/
