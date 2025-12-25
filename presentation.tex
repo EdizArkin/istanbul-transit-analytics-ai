@@ -1,0 +1,620 @@
+% Istanbul Transit Analytics AI - Presentation
+% 15-minute presentation for 3 speakers (5 minutes each)
+\documentclass[aspectratio=169]{beamer}
+
+% Theme and styling
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{tikz}
+
+% Graphics path
+\graphicspath{{figs/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg}
+
+% Custom colors
+\definecolor{istanbulblue}{RGB}{0, 86, 145}
+\setbeamercolor{structure}{fg=istanbulblue}
+\setbeamercolor{frametitle}{bg=istanbulblue!15}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Footer with speaker info
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% Title information
+\title[Istanbul Transit Analytics]{Temporal and Spatial Dynamics of Public Transit in Istanbul}
+\subtitle{An In-depth Analysis of Passenger Demand Patterns and Key Drivers}
+\author[Kobak, Koğuş, Tur]{Ediz Arkın Kobak \and Mert Koğuş \and Beyazıt Tur}
+\institute[IEU]{İzmir University of Economics\\Department of Computer Engineering}
+\date{December 2024}
+
+\begin{document}
+
+% Title Slide
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Outline
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+%=============================================================================
+% SECTION 1: BEYAZIT (Introduction, Dataset, Preprocessing) - 5 minutes
+%=============================================================================
+\section{Introduction \& Preprocessing}
+
+\begin{frame}{Problem Statement \& Motivation}
+    \begin{columns}[T]
+        \column{0.6\textwidth}
+        \textbf{Challenge:}
+        \begin{itemize}
+            \item Istanbul: 15+ million population, complex transit network
+            \item Need for data-driven capacity planning
+            \item Predict passenger demand across modes and time periods
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{Our Objective:}
+        \begin{itemize}
+            \item Develop comprehensive ML pipeline for transit analytics
+            \item Classification, regression, time series, clustering, association mining
+            \item Actionable insights for transit optimization
+        \end{itemize}
+        
+        \column{0.4\textwidth}
+        \begin{block}{Dataset Overview}
+            \begin{itemize}
+                \item \textbf{96M+} hourly records
+                \item March--October 2024
+                \item \textbf{1.1B} passengers
+                \item 13 attributes
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Dataset Structure}
+    \begin{table}
+        \centering
+        \footnotesize
+        \begin{tabular}{ll}
+            \toprule
+            \textbf{Attribute} & \textbf{Description} \\
+            \midrule
+            Transition Date/Hour & Temporal information \\
+            Transport Type ID & Mode: Highway (1), Rail (2), Marine (3) \\
+            Line Name/Identifier & Unique route identification \\
+            Number of Passenger & Target variable for prediction \\
+            Product Kind & Full, Discounted, Free \\
+            Town Name & District information \\
+            Station/POI Code & Spatial identifier \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{alertblock}{Data Quality Issues}
+            \begin{itemize}
+                \item 6.37\% missing in Town Name
+                \item 5.11\% missing in Product Kind
+                \item \textbf{19.5\%} duplicate records (logging artifacts)
+            \end{itemize}
+        \end{alertblock}
+        
+        \column{0.5\textwidth}
+        \begin{exampleblock}{Transport Modes}
+            \begin{itemize}
+                \item Metro, Metrobus (BRT), Bus
+                \item Tram, Marmaray, Ferry
+                \item Funicular, Cable Car
+            \end{itemize}
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Time-Window Engineering (Key Feature Engineering)}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \textbf{Motivation:} Raw hourly data shows clear diurnal patterns
+        
+        \vspace{0.2cm}
+        \textbf{8 Time Windows Defined:}
+        \begin{enumerate}
+            \footnotesize
+            \item 00--05: Night
+            \item 06--07: Early Morning
+            \item 07--08: Morning Rush
+            \item 08--12: Late Morning
+            \item 12--15: Midday
+            \item 15--17: Afternoon
+            \item 17--20: Evening Rush
+            \item 20--23: Late Evening
+        \end{enumerate}
+        
+        \column{0.45\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/hourly_motivation.png}
+            \caption{Hourly demand patterns motivating time-window design}
+            \label{fig:hourly-motivation-slide}
+        \end{figure}
+    \end{columns}
+    
+    \begin{block}{Impact}
+        Reduced dataset from \textbf{96M} to \textbf{8.69M} rows while preserving temporal signal
+    \end{block}
+\end{frame}
+
+\begin{frame}{Preprocessing Pipeline Summary}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \textbf{Data Reduction Steps:}
+        \begin{itemize}
+            \item Strategic filtering: Top-10 bus lines
+            \item Duplicate removal (19.5\% artifacts)
+            \item Spatiotemporal aggregation
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{Feature Engineering:}
+        \begin{itemize}
+            \item 2 binning features (Equal-width/frequency)
+            \item 2 scaling features (Min-Max, Z-score)
+            \item 6 one-hot transport mode indicators
+            \item 3 PCA components
+            \item Outlier flags (IQR, Z-score)
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/final_structure_panels.png}
+            \caption{Final dataset structure}
+            \label{fig:final-structure-slide}
+        \end{figure}
+    \end{columns}
+    
+    \begin{exampleblock}{Final Dataset}
+        \textbf{9.83M rows}, 30 attributes, \textbf{99.83\%} completeness, 6 transport modes
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Missing Value Imputation Strategy}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \textbf{Hierarchical Imputation:}
+        \begin{itemize}
+            \item \textbf{Station POI:} Mode of line\_name → mode of transport\_mode
+            \item \textbf{Product Kind:} Same hierarchical fallback
+            \item \textbf{Town:} Deterministic mapping for M7 Metro gaps
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{Result:} Completeness improved from 93\% to \textbf{99.83\%}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/missing_after_panels.png}
+            \caption{Data completeness after imputation}
+            \label{fig:missing-impute-slide}
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+%=============================================================================
+% SECTION 2: MERT (Classification, Regression, Time Series) - 5 minutes
+%=============================================================================
+\section{Classification \& Regression}
+
+\begin{frame}{Classification: Problem Setup}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \textbf{Task:} Predict passenger volume level (Low/Medium/High)
+        
+        \vspace{0.3cm}
+        \textbf{Mode-Specific Discretization:}
+        \begin{table}
+            \footnotesize
+            \begin{tabular}{lccc}
+                \toprule
+                \textbf{Mode} & \textbf{Low} & \textbf{Med} & \textbf{High} \\
+                \midrule
+                Bus & $\leq$4 & 4--28 & $>$28 \\
+                BRT & $\leq$5 & 5--58 & $>$58 \\
+                Metro & $\leq$3 & 3--23 & $>$23 \\
+                Ferry & $\leq$2 & 2--10 & $>$10 \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+        
+        \column{0.45\textwidth}
+        \begin{alertblock}{Why Mode-Specific?}
+            Global binning would cause Metro to dominate Ferry classes due to volume differences
+        \end{alertblock}
+        
+        \vspace{0.2cm}
+        \textbf{Baseline:} Random guess = \textbf{33.3\%}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Classification: Feature Engineering Impact}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \textbf{Cyclical Time Encoding:}
+        \begin{equation*}
+            \text{Hour}_{\sin} = \sin\left(\frac{2\pi h}{24}\right)
+        \end{equation*}
+        \begin{equation*}
+            \text{Hour}_{\cos} = \cos\left(\frac{2\pi h}{24}\right)
+        \end{equation*}
+        
+        \textbf{Why?} Hour 23 and 0 should be close (1 hour apart), not 23 units apart!
+        
+        \vspace{0.3cm}
+        \textbf{Peak Hour Indicators:}
+        \begin{itemize}
+            \item Morning Peak: 07:00--09:00
+            \item Evening Peak: 17:00--19:00
+            \item Night Flag: 22:00--05:00
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/clf_dt_rf_comparison.png}
+            \caption{Feature importance: Temporal features dominate}
+            \label{fig:clf-feature-importance-slide}
+        \end{figure}
+    \end{columns}
+    
+    \begin{exampleblock}{Impact}
+        $\approx$10\% accuracy improvement (65--70\% → 75--81\%)
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Classification: Results}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{table}
+            \centering
+            \begin{tabular}{lcc}
+                \toprule
+                \textbf{Model} & \textbf{Accuracy} & \textbf{F1} \\
+                \midrule
+                Decision Tree & 75.52\% & 0.76 \\
+                \textbf{Random Forest} & \textbf{81.14\%} & \textbf{0.81} \\
+                Neural Network & 81.04\% & 0.81 \\
+                \bottomrule
+            \end{tabular}
+            \caption{Classification performance}
+        \end{table}
+        
+        \begin{block}{Key Finding}
+            All models exceed 70\% threshold\\
+            \textbf{+48 pp} improvement over random baseline
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/clf_confusion_matrices.png}
+            \caption{Confusion matrices}
+            \label{fig:clf-confusion-slide}
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Regression: Time-Window Aggregation Strategy}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \textbf{Problem:} Individual transaction-level prediction has:
+        \begin{itemize}
+            \item High noise, many small values
+            \item MAPE instability (small denominators)
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{Solution:} Aggregate by Date + Time Window + Line + Mode
+        
+        \begin{table}
+            \footnotesize
+            \begin{tabular}{lcc}
+                \toprule
+                \textbf{Metric} & \textbf{Original} & \textbf{Aggregated} \\
+                \midrule
+                Records & 9.8M & 141K \\
+                Mean Passengers & 116 & 5,096 \\
+                Min Passengers & 1 & 500 \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+        
+        \column{0.45\textwidth}
+        \begin{alertblock}{Critical Insight}
+            This aligns with operational question:\\
+            ``How many passengers on line X during time window Y?''
+        \end{alertblock}
+        
+        \vspace{0.2cm}
+        $\rightarrow$ MAPE improved from \textbf{$>$100\%} to \textbf{$<$20\%}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Regression: Results}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{table}
+            \centering
+            \begin{tabular}{lccc}
+                \toprule
+                \textbf{Model} & \textbf{R$^2$} & \textbf{MAPE} \\
+                \midrule
+                \textbf{Random Forest} & \textbf{0.9272} & \textbf{18.28\%} \\
+                Neural Network & 0.8964 & 19.76\% \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+        
+        \begin{exampleblock}{Performance}
+            R$^2$ = 0.93 exceeds 0.70 threshold\\
+            MAPE = 18.3\% is ``Very Good'' ($<$20\%)
+        \end{exampleblock}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/reg_actual_vs_predicted.png}
+            \caption{Actual vs Predicted}
+            \label{fig:reg-scatter-slide}
+        \end{figure}
+    \end{columns}
+    
+    \vspace{0.2cm}
+    \textbf{Key Finding:} Spatial features (Line: 48\%, Mode: 16\%) dominate regression, unlike classification where temporal features dominated
+\end{frame}
+
+\begin{frame}{Time Series: SARIMA Forecasting}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \textbf{Data Quality Issue:}
+        \begin{itemize}
+            \item Post-August 2024 data corrupted
+            \item Solution: Use March--July only
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{Model Selection:}
+        \begin{itemize}
+            \item Grid search over 1,728 configurations
+            \item Winner: SARIMA$(2,1,3)(0,1,2)_7$
+            \item 7-day seasonal period (weekly)
+        \end{itemize}
+        
+        \begin{block}{Result}
+            \textbf{MAPE = 5.83\%}\\
+            Predictions within 6\% of actual on average
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/ts_forecast.png}
+            \caption{SARIMA forecast performance}
+            \label{fig:ts-forecast-slide}
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+%=============================================================================
+% SECTION 3: EDIZ (Association Mining, Clustering, Ensemble, Conclusion) - 5 minutes
+%=============================================================================
+\section{Association Mining \& Clustering}
+
+\begin{frame}{Association Mining: Apriori Results}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \textbf{Configuration:}
+        \begin{itemize}
+            \item Min Support: 2\%
+            \item Min Confidence: 60\%
+            \item Sample: 100K transactions
+        \end{itemize}
+        
+        \vspace{0.2cm}
+        \textbf{Result:} 161 non-trivial rules
+        
+        \vspace{0.3cm}
+        \textbf{Top Interesting Rules:}
+        \begin{enumerate}
+            \footnotesize
+            \item Medium Vol + Free Pass $\Rightarrow$ Free Transaction (Lift: 9.13)
+            \item Discounted-2 $\Rightarrow$ Very Low Vol (Lift: 5.62)
+            \item Bus $\Rightarrow$ Bakirkoy District (Lift: 7.06)
+        \end{enumerate}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/assoc_rules_scatter.png}
+            \caption{Association rules distribution}
+            \label{fig:assoc-scatter-slide}
+        \end{figure}
+    \end{columns}
+    
+    \begin{alertblock}{Insight}
+        Discounted fare users prefer rail modes and off-peak travel
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Clustering: Optimal K Selection}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \textbf{Clustering Tendency:}
+        \begin{itemize}
+            \item Hopkins Statistic = \textbf{0.817}
+            \item Strong natural clustering tendency
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{K Selection:}
+        \begin{itemize}
+            \item Elbow method: inflection at K=5
+            \item Silhouette: K=4 slightly higher
+            \item \textbf{Selected K=5} for temporal granularity
+        \end{itemize}
+        
+        \begin{block}{Justification}
+            K=5 separates morning rush, evening peak, weekend leisure, and night periods
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{elbow_silhouette_method.pdf}
+            \caption{Elbow and Silhouette analysis}
+            \label{fig:elbow-slide}
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Clustering: K-Means Results (K=5)}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \textbf{5 Temporal Demand Patterns:}
+        \begin{enumerate}
+            \footnotesize
+            \item \textbf{Weekday Peak} (48\%): 07--23h weekdays, 17.2M avg
+            \item \textbf{Weekend/Midday} (23\%): 62\% weekend, 14.6M avg
+            \item \textbf{Early Morning} (16\%): 06--08h transition
+            \item \textbf{Weekday Night} (9\%): 00--05h weekdays, 2.0M
+            \item \textbf{Weekend Night} (4\%): 100\% weekend, 3.7M
+        \end{enumerate}
+        
+        \begin{alertblock}{Key Insight}
+            Weekend nights show \textbf{85\% higher} activity than weekday nights
+        \end{alertblock}
+        
+        \column{0.45\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{cluster_heatmap.pdf}
+            \caption{Cluster assignment heatmap}
+            \label{fig:cluster-heatmap-slide}
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Ensemble Learning: Bagging vs Boosting}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{table}
+            \centering
+            \begin{tabular}{lc}
+                \toprule
+                \textbf{Model} & \textbf{Accuracy} \\
+                \midrule
+                \textbf{Random Forest} & \textbf{81.14\%} \\
+                Decision Tree & 75.52\% \\
+                AdaBoost & 61.72\% \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+        
+        \textbf{Why AdaBoost Failed?}
+        \begin{itemize}
+            \item Transit data is inherently noisy
+            \item AdaBoost amplifies noisy samples
+            \item Random Forest averages out noise
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \begin{figure}
+            \includegraphics[width=\linewidth]{figs/output11_2.png}
+            \caption{Ensemble comparison}
+            \label{fig:ensemble-slide}
+        \end{figure}
+    \end{columns}
+    
+    \begin{exampleblock}{Conclusion}
+        \textbf{Bagging} (Random Forest) outperforms \textbf{Boosting} (AdaBoost) for noisy transit data
+    \end{exampleblock}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Summary of Key Results}
+    \begin{table}
+        \centering
+        \begin{tabular}{lcc}
+            \toprule
+            \textbf{Task} & \textbf{Best Model} & \textbf{Performance} \\
+            \midrule
+            Classification & Random Forest & \textbf{81.14\%} accuracy \\
+            Regression & Random Forest & R$^2$ = \textbf{0.927}, MAPE = 18.3\% \\
+            Time Series & SARIMA$(2,1,3)(0,1,2)_7$ & MAPE = \textbf{5.83\%} \\
+            Clustering & K-Means (K=5) & Hopkins = \textbf{0.817} \\
+            Association & Apriori & \textbf{161} meaningful rules \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{block}{Key Contributions}
+            \begin{itemize}
+                \item Time-window aggregation strategy
+                \item Mode-specific discretization
+                \item Comprehensive ML pipeline
+            \end{itemize}
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{exampleblock}{Practical Impact}
+            \begin{itemize}
+                \item Data-driven capacity planning
+                \item Demand forecasting (6\% error)
+                \item Temporal service optimization
+            \end{itemize}
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Thank You!}
+    \centering
+    \Large
+    \textbf{Questions?}
+    
+    \vspace{1cm}
+    \normalsize
+    
+    \begin{tabular}{rl}
+        \textbf{Ediz Arkın Kobak} & ediz.kobak@std.izmirekonomi.edu.tr \\
+        \textbf{Mert Koğuş} & mert.kogus@std.izmirekonomi.edu.tr \\
+        \textbf{Beyazıt Tur} & beyazit.tur@std.izmirekonomi.edu.tr \\
+    \end{tabular}
+    
+    \vspace{1cm}
+    \textbf{Code Repository:}\\
+    \url{https://github.com/EdizArkin/istanbul-transit-analytics-ai}
+    
+    \vspace{0.5cm}
+    \footnotesize
+    İzmir University of Economics | December 2024
+\end{frame}
+
+\end{document}
