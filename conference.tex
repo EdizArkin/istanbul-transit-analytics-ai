@@ -1,0 +1,2004 @@
+%% bare_conf.tex
+%% V1.4b
+%% 2015/08/26
+%% by Michael Shell
+%% See:
+%% http://www.michaelshell.org/
+%% for current contact information.
+%%
+%% This is a skeleton file demonstrating the use of IEEEtran.cls
+%% (requires IEEEtran.cls version 1.8b or later) with an IEEE
+%% conference paper.
+%%
+%% Support sites:
+%% http://www.michaelshell.org/tex/ieeetran/
+%% http://www.ctan.org/pkg/ieeetran
+%% and
+%% http://www.ieee.org/
+
+%%*************************************************************************
+%% Legal Notice:
+%% This code is offered as-is without any warranty either expressed or
+%% implied; without even the implied warranty of MERCHANTABILITY or
+%% FITNESS FOR A PARTICULAR PURPOSE! 
+%% User assumes all risk.
+%% In no event shall the IEEE or any contributor to this code be liable for
+%% any damages or losses, including, but not limited to, incidental,
+%% consequential, or any other damages, resulting from the use or misuse
+%% of any information contained here.
+%%
+%% All comments are the opinions of their respective authors and are not
+%% necessarily endorsed by the IEEE.
+%%
+%% This work is distributed under the LaTeX Project Public License (LPPL)
+%% ( http://www.latex-project.org/ ) version 1.3, and may be freely used,
+%% distributed and modified. A copy of the LPPL, version 1.3, is included
+%% in the base LaTeX documentation of all distributions of LaTeX released
+%% 2003/12/01 or later.
+%% Retain all contribution notices and credits.
+%% ** Modified files should be clearly indicated as such, including  **
+%% ** renaming them and changing author support contact information. **
+%%*************************************************************************
+
+
+% *** Authors should verify (and, if needed, correct) their LaTeX system  ***
+% *** with the testflow diagnostic prior to trusting their LaTeX platform ***
+% *** with production work. The IEEE's font choices and paper sizes can   ***
+% *** trigger bugs that do not appear when using other class files.       ***
+% The testflow support page is at:
+% http://www.michaelshell.org/tex/testflow/
+
+
+
+\documentclass[conference]{IEEEtran}
+% UsePackages
+% Encoding and fonts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+
+% Safety net: map stray Unicode symbols to TeX macros (avoids "Unicode character ... not set up" errors)
+\DeclareUnicodeCharacter{2248}{$\approx$} % ≈
+\DeclareUnicodeCharacter{00B1}{$\pm$}     % ±
+\DeclareUnicodeCharacter{0025}{\%}     % %
+
+
+% Graphics and tables
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg}
+\usepackage{booktabs}
+\usepackage{float}
+
+% Math and hyperlinks
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{multirow}
+
+
+% Some Computer Society conferences also require the compsoc mode option,
+% but others use the standard conference format.
+%
+% If IEEEtran.cls has not been installed into the LaTeX system files,
+% manually specify the path to it like:
+% \documentclass[conference]{../sty/IEEEtran}
+
+
+
+
+
+% Some very useful LaTeX packages include:
+% (uncomment the ones you want to load)
+
+
+% *** MISC UTILITY PACKAGES ***
+%
+%\usepackage{ifpdf}
+% Heiko Oberdiek's ifpdf.sty is very useful if you need conditional
+% compilation based on whether the output is pdf or dvi.
+% usage:
+% \ifpdf
+%   % pdf code
+% \else
+%   % dvi code
+% \fi
+% The latest version of ifpdf.sty can be obtained from:
+% http://www.ctan.org/pkg/ifpdf
+% Also, note that IEEEtran.cls V1.7 and later provides a builtin
+% \ifCLASSINFOpdf conditional that works the same way.
+% When switching from latex to pdflatex and vice-versa, the compiler may
+% have to be run twice to clear warning/error messages.
+
+
+
+
+
+
+% *** CITATION PACKAGES ***
+%
+%\usepackage{cite}
+% cite.sty was written by Donald Arseneau
+% V1.6 and later of IEEEtran pre-defines the format of the cite.sty package
+% \cite{} output to follow that of the IEEE. Loading the cite package will
+% result in citation numbers being automatically sorted and properly
+% "compressed/ranged". e.g., [1], [9], [2], [7], [5], [6] without using
+% cite.sty will become [1], [2], [5]--[7], [9] using cite.sty. cite.sty's
+% \cite will automatically add leading space, if needed. Use cite.sty's
+% noadjust option (cite.sty V3.8 and later) if you want to turn this off
+% such as if a citation ever needs to be enclosed in parenthesis.
+% cite.sty is already installed on most LaTeX systems. Be sure and use
+% version 5.0 (2009-03-20) and later if using hyperref.sty.
+% The latest version can be obtained at:
+% http://www.ctan.org/pkg/cite
+% The documentation is contained in the cite.sty file itself.
+
+
+
+
+
+
+% *** GRAPHICS RELATED PACKAGES ***
+%
+\ifCLASSINFOpdf
+  % \usepackage[pdftex]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../pdf/}{../jpeg/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\else
+  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+  % will default to the driver specified in the system graphics.cfg if no
+  % driver is specified.
+  % \usepackage[dvips]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../eps/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.eps}
+\fi
+% graphicx was written by David Carlisle and Sebastian Rahtz. It is
+% required if you want graphics, photos, etc. graphicx.sty is already
+% installed on most LaTeX systems. The latest version and documentation
+% can be obtained at: 
+% http://www.ctan.org/pkg/graphicx
+% Another good source of documentation is "Using Imported Graphics in
+% LaTeX2e" by Keith Reckdahl which can be found at:
+% http://www.ctan.org/pkg/epslatex
+%
+% latex, and pdflatex in dvi mode, support graphics in encapsulated
+% postscript (.eps) format. pdflatex in pdf mode supports graphics
+% in .pdf, .jpeg, .png and .mps (metapost) formats. Users should ensure
+% that all non-photo figures use a vector format (.eps, .pdf, .mps) and
+% not a bitmapped formats (.jpeg, .png). The IEEE frowns on bitmapped formats
+% which can result in "jaggedy"/blurry rendering of lines and letters as
+% well as large increases in file sizes.
+%
+% You can find documentation about the pdfTeX application at:
+% http://www.tug.org/applications/pdftex
+
+
+
+
+
+% *** MATH PACKAGES ***
+%
+%\usepackage{amsmath}
+% A popular package from the American Mathematical Society that provides
+% many useful and powerful commands for dealing with mathematics.
+%
+% Note that the amsmath package sets \interdisplaylinepenalty to 10000
+% thus preventing page breaks from occurring within multiline equations. Use:
+%\interdisplaylinepenalty=2500
+% after loading amsmath to restore such page breaks as IEEEtran.cls normally
+% does. amsmath.sty is already installed on most LaTeX systems. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/amsmath
+
+
+
+
+
+% *** SPECIALIZED LIST PACKAGES ***
+%
+%\usepackage{algorithmic}
+% algorithmic.sty was written by Peter Williams and Rogerio Brito.
+% This package provides an algorithmic environment fo describing algorithms.
+% You can use the algorithmic environment in-text or within a figure
+% environment to provide for a floating algorithm. Do NOT use the algorithm
+% floating environment provided by algorithm.sty (by the same authors) or
+% algorithm2e.sty (by Christophe Fiorio) as the IEEE does not use dedicated
+% algorithm float types and packages that provide these will not provide
+% correct IEEE style captions. The latest version and documentation of
+% algorithmic.sty can be obtained at:
+% http://www.ctan.org/pkg/algorithms
+% Also of interest may be the (relatively newer and more customizable)
+% algorithmicx.sty package by Szasz Janos:
+% http://www.ctan.org/pkg/algorithmicx
+
+
+
+
+% *** ALIGNMENT PACKAGES ***
+%
+%\usepackage{array}
+% Frank Mittelbach's and David Carlisle's array.sty patches and improves
+% the standard LaTeX2e array and tabular environments to provide better
+% appearance and additional user controls. As the default LaTeX2e table
+% generation code is lacking to the point of almost being broken with
+% respect to the quality of the end results, all users are strongly
+% advised to use an enhanced (at the very least that provided by array.sty)
+% set of table tools. array.sty is already installed on most systems. The
+% latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/array
+
+
+% IEEEtran contains the IEEEeqnarray family of commands that can be used to
+% generate multiline equations as well as matrices, tables, etc., of high
+% quality.
+
+
+
+
+% *** SUBFIGURE PACKAGES ***
+%\ifCLASSOPTIONcompsoc
+%  \usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+%\else
+%  \usepackage[caption=false,font=footnotesize]{subfig}
+%\fi
+% subfig.sty, written by Steven Douglas Cochran, is the modern replacement
+% for subfigure.sty, the latter of which is no longer maintained and is
+% incompatible with some LaTeX packages including fixltx2e. However,
+% subfig.sty requires and automatically loads Axel Sommerfeldt's caption.sty
+% which will override IEEEtran.cls' handling of captions and this will result
+% in non-IEEE style figure/table captions. To prevent this problem, be sure
+% and invoke subfig.sty's "caption=false" package option (available since
+% subfig.sty version 1.3, 2005/06/28) as this is will preserve IEEEtran.cls
+% handling of captions.
+% Note that the Computer Society format requires a larger sans serif font
+% than the serif footnote size font used in traditional IEEE formatting
+% and thus the need to invoke different subfig.sty package options depending
+% on whether compsoc mode has been enabled.
+%
+% The latest version and documentation of subfig.sty can be obtained at:
+% http://www.ctan.org/pkg/subfig
+
+
+
+
+% *** FLOAT PACKAGES ***
+%
+%\usepackage{fixltx2e}
+% fixltx2e, the successor to the earlier fix2col.sty, was written by
+% Frank Mittelbach and David Carlisle. This package corrects a few problems
+% in the LaTeX2e kernel, the most notable of which is that in current
+% LaTeX2e releases, the ordering of single and double column floats is not
+% guaranteed to be preserved. Thus, an unpatched LaTeX2e can allow a
+% single column figure to be placed prior to an earlier double column
+% figure.
+% Be aware that LaTeX2e kernels dated 2015 and later have fixltx2e.sty's
+% corrections already built into the system in which case a warning will
+% be issued if an attempt is made to load fixltx2e.sty as it is no longer
+% needed.
+% The latest version and documentation can be found at:
+% http://www.ctan.org/pkg/fixltx2e
+
+
+%\usepackage{stfloats}
+% stfloats.sty was written by Sigitas Tolusis. This package gives LaTeX2e
+% the ability to do double column floats at the bottom of the page as well
+% as the top. (e.g., "\begin{figure*}[!b]" is not normally possible in
+% LaTeX2e). It also provides a command:
+%\fnbelowfloat
+% to enable the placement of footnotes below bottom floats (the standard
+% LaTeX2e kernel puts them above bottom floats). This is an invasive package
+% which rewrites many portions of the LaTeX2e float routines. It may not work
+% with other packages that modify the LaTeX2e float routines. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/stfloats
+% Do not use the stfloats baselinefloat ability as the IEEE does not allow
+% \baselineskip to stretch. Authors submitting work to the IEEE should note
+% that the IEEE rarely uses double column equations and that authors should try
+% to avoid such use. Do not be tempted to use the cuted.sty or midfloat.sty
+% packages (also by Sigitas Tolusis) as the IEEE does not format its papers in
+% such ways.
+% Do not attempt to use stfloats with fixltx2e as they are incompatible.
+% Instead, use Morten Hogholm'a dblfloatfix which combines the features
+% of both fixltx2e and stfloats:
+%
+% \usepackage{dblfloatfix}
+% The latest version can be found at:
+% http://www.ctan.org/pkg/dblfloatfix
+
+
+
+
+% *** PDF, URL AND HYPERLINK PACKAGES ***
+%
+%\usepackage{url}
+% url.sty was written by Donald Arseneau. It provides better support for
+% handling and breaking URLs. url.sty is already installed on most LaTeX
+% systems. The latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/url
+% Basically, \url{my_url_here}.
+
+
+
+
+% *** Do not adjust lengths that control margins, column widths, etc. ***
+% *** Do not use packages that alter fonts (such as pslatex).        ***
+% There should be no need to do such things with IEEEtran.cls V1.6 and later.
+% (Unless specifically asked to do so by the journal or conference you plan
+% to submit to, of course. )
+
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+%
+% paper title
+% Titles are generally capitalized except for words such as a, an, and, as,
+% at, but, by, for, in, nor, of, on, or, the, to and up, which are usually
+% not capitalized unless they are the first or last word of the title.
+% Linebreaks \\ can be used within to get better formatting as desired.
+% Do not put math or special symbols in the title.
+\title{Temporal and Spatial Dynamics of Public Transit in Istanbul: An In-depth Analysis of Passenger Demand Patterns and Key Drivers}
+
+
+% author names and affiliations
+% use a multiple column layout for up to three different
+% affiliations
+\author{\IEEEauthorblockN{Ediz Arkın Kobak}
+\IEEEauthorblockA{Computer Engineering\\
+İzmir University of Economics\\
+İzmir, Turkey\\
+Email: 
+ediz.kobak@std.izmirekonomi.edu.tr}
+\and
+\IEEEauthorblockN{Mert Koğuş}
+\IEEEauthorblockA{Computer Engineering\\
+İzmir University of Economics\\
+İzmir, Turkey\\
+Email: mert.kogus@std.izmirekonomi.edu.tr}
+\and
+\IEEEauthorblockN{Beyazıt Tur}
+\IEEEauthorblockA{Computer Engineering\\
+İzmir University of Economics\\
+İzmir, Turkey\\
+Email: beyazit.tur@std.izmirekonomi.edu.tr}}
+
+% conference papers do not typically use \thanks and this command
+% is locked out in conference mode. If really needed, such as for
+% the acknowledgment of grants, issue a \IEEEoverridecommandlockouts
+% after \documentclass
+
+% for over three affiliations, or if they all won't fit within the width
+% of the page, use this alternative format:
+% 
+%\author{\IEEEauthorblockN{Michael Shell\IEEEauthorrefmark{1},
+%Homer Simpson\IEEEauthorrefmark{2},
+%James Kirk\IEEEauthorrefmark{3}, 
+%Montgomery Scott\IEEEauthorrefmark{3} and
+%Eldon Tyrell\IEEEauthorrefmark{4}}
+%\IEEEauthorblockA{\IEEEauthorrefmark{1}School of Electrical and Computer Engineering\\
+%Georgia Institute of Technology,
+%Atlanta, Georgia 30332--0250\\ Email: see http://www.michaelshell.org/contact.html}
+%\IEEEauthorblockA{\IEEEauthorrefmark{2}Twentieth Century Fox, Springfield, USA\\
+%Email: homer@thesimpsons.com}
+%\IEEEauthorblockA{\IEEEauthorrefmark{3}Starfleet Academy, San Francisco, California 96678-2391\\
+%Telephone: (800) 555--1212, Fax: (888) 555--1212}
+%\IEEEauthorblockA{\IEEEauthorrefmark{4}Tyrell Inc., 123 Replicant Street, Los Angeles, California 90210--4321}}
+
+
+
+
+% use for special paper notices
+%\IEEEspecialpapernotice{(Invited Paper)}
+
+
+
+
+% make the title area
+\maketitle
+
+% As a general rule, do not put math, special symbols or citations
+% in the abstract
+\begin{abstract}
+This study presents a comprehensive data mining and machine learning analysis of Istanbul's public transit system using over 96 million hourly passenger records spanning March to October 2024. We develop an end-to-end analytical pipeline encompassing data preprocessing, exploratory analysis, and multiple modeling approaches including classification, regression, time series forecasting, association mining, and clustering. For passenger volume classification, Random Forest achieves the highest accuracy of 81.14\%, significantly outperforming the 33.3\% random baseline. Regression analysis using Random Forest attains an R\textsuperscript{2} of 0.9272 and MAPE of 18.28\% for demand prediction after strategic time-window aggregation. Time series forecasting with SARIMA models yields excellent accuracy (MAPE = 5.83\%) for daily passenger demand. Clustering analysis identifies five distinct temporal demand patterns (Hopkins statistic = 0.817), revealing weekday commute, weekend leisure, early morning transition, and night-period regimes that directly inform capacity planning. Association mining discovers 161 meaningful rules linking fare types, transport modes, and demand levels. Ensemble learning experiments demonstrate that bagging-based methods (Random Forest) outperform boosting approaches (AdaBoost) for this inherently noisy transit dataset. The findings provide actionable insights for Istanbul Metropolitan Municipality's transit planning, enabling data-driven capacity allocation, service optimization, and demand forecasting strategies.\footnote{Code repository: https://github.com/EdizArkin/istanbul-transit-analytics-ai}
+\end{abstract}
+
+% no keywords
+
+
+
+
+% For peer review papers, you can put extra information on the cover
+% page as needed:
+% \ifCLASSOPTIONpeerreview
+% \begin{center} \bfseries EDICS Category: 3-BBND \end{center}
+% \fi
+%
+% For peerreview papers, this IEEEtran command inserts a page break and
+% creates the second title. It will be ignored for other modes.
+\IEEEpeerreviewmaketitle
+
+
+
+\section{Introduction}
+The increasing population and transportation demand in megacities like Istanbul have made public transport management a critical issue. Effective use of large-scale mobility data enables better planning, optimization, and prediction of transportation needs.  
+In this project, we use the \textbf{İstanbul Büyükşehir Belediyesi - Hourly Public Transport Data Set} \cite{ibb_dataset}, 
+which provides detailed hourly data on passengers and vehicle movements across the Istanbul Subwaypolitan area.  
+The main goal of this study is to analyze and model passenger flow trends, explore predictive algorithms, and benchmark results with previous studies that used similar datasets.  
+This project also aims to demonstrate how data-driven AI methods can improve decision-making in public transport systems through accurate demand forecasting and service optimization.
+
+\section{Background and Related Work}
+Several studies have utilized Istanbul’s public transportation datasets or similar smart card systems to understand travel behavior, optimize service capacity, and forecast passenger demand.
+
+\subsection{Passenger Demand Prediction}
+Geçici and Gürkaş-Aydın (2024) applied multiple regression techniques such as Lasso, Ridge, and Decision Trees using Istanbul’s hourly passenger data. Their findings showed that Lasso regression achieved the highest accuracy for predicting passenger counts. They also identified routes where capacity should be increased to meet peak-hour demand \cite{gecitici2024}.  
+Similarly, Utku and Kaya (2021) developed a multi-layer LSTM model to predict short-term passenger flow based on hourly ridership data from 2020. Their LSTM model outperformed ARIMA, Random Forest, and SVM approaches in predicting route-level demand \cite{utku2021}.  
+Ertürk (2023) introduced a “digital twin” framework for Istanbul’s Subway network using Facebook’s Prophet model for real-time passenger forecasting during morning rush hours. This study demonstrated how predictive analytics could support smart-city-level operational adjustments \cite{erturk2023}.
+
+\subsection{Origin-Destination and Mobility Analysis}
+Fidanoglu and Gökasar (2022) proposed an origin-destination inference model using Istanbulkart smart card data. Their algorithm leveraged trip chaining to estimate alighting stations not directly recorded in the data, enabling more accurate OD matrices and transfer analysis \cite{fidanoglu2022}.  
+Yaşar and Şimşek (2014) analyzed automatic fare collection data from the Istanbul Metrobus Metrobus (BRT) line to identify station-level ridership patterns and suggested operational improvements based on temporal demand trends \cite{yasar2014}.
+
+\subsection{Comparative Studies in Turkish Cities}
+Beyond Istanbul, Ghasemlou et al. (2021) analyzed one month of smart card data from Kocaeli to compare regular and occasional passengers’ contributions to total ridership. They concluded that relying solely on daily data can bias demand estimates toward frequent commuters \cite{ghasemlou2021}.  
+Similarly, Al Krdy (2022) used Konya’s public transport smart card data to identify passenger segments through K-means clustering, revealing diverse travel behavior profiles and supporting more targeted service planning \cite{alkrdy2022}.
+
+\section{Data Set Description}
+The dataset used in this project is titled \textbf{İstanbul Büyükşehir Belediyesi - Hourly Public Transport Data Set}, obtained from the Istanbul Subwaypolitan Municipality (IMM) Open Data Portal. It provides comprehensive hourly-level data related to passenger movements and public transportation usage. For this study, we utilize data spanning the period from \textbf{March 2024 to October 2024}.
+
+\subsection{Metadata and Source Information}
+\begin{itemize}
+  \item \textbf{Source:} \url{https://data.ibb.gov.tr/}
+  \item \textbf{License:} Creative Commons Attribution 4.0 International (CC BY 4.0)
+  \item \textbf{Original ID:} a6855ce7-4092-40a5-82b5-34cf3c7e36e3
+  \item \textbf{Created on:} March 15, 2023, 16:08 (UTC+03:00)
+  \item \textbf{Last updated:} May 9, 2025, 17:18 (UTC+03:00)
+  \item \textbf{Shape:} 96,478,163 rows × 13 columns
+\end{itemize}
+
+\subsection{Attributes and Descriptions}
+\begin{table}[h!]
+\caption{Dataset Attributes and Descriptions}
+\centering
+\begin{tabular}{|l|p{5.5cm}|}
+\hline
+\textbf{Column Name} & \textbf{Description} \\
+\hline
+Transition Date & Date of transaction (YYYY-MM-DD format). \\
+Transition Hour & Hour of transaction (00-23 format). \\
+Transport Type id & Unique ID for transport mode (1: Highway, 2: Rail, 3: Marine). \\
+Road Type & Descriptive type of road/transport (Highway, Rail, Sea). \\
+Line Identifier & Identifier of the transportation line. \\
+Transfer Type & Type of trip (Normal: no transfer; Transfer: one or more transfers). \\
+Number of Passage & Number of trips/passages for the specified hour, transfer type, and transport type. \\
+Number of Passenger & Number of individual passengers for the specified hour, transfer type, and transport type. \\
+Product Kind & Card type information (e.g., Full, Discounted, Free). \\
+Transaction Type & Description of the transaction type (e.g., boarding, transfer). \\
+Town Name & District or municipality information. \\
+Line Name & Transportation line name (Unique textual identifier). \\
+Station/POI Code & Station or Point of Interest (POI) description code. \\
+\hline
+\end{tabular}
+\vspace{3 pt}
+\end{table}
+
+\subsection{Statistical Summary}
+The dataset contains over \textbf{96 million entries} spanning multiple transportation types across Istanbul. Each record represents a unique hour-based transaction.  
+Categorical variables include transport type, line, town, and ticket product type, while numeric attributes such as \texttt{Number of Passenger} and \texttt{Number of Passage} are suitable for regression and forecasting models.  
+Given the dataset’s volume and time-based granularity, preprocessing and dimensionality reduction techniques (e.g., aggregation, sampling, normalization) are essential before applying machine learning models.
+
+% IV. Preprocessing — Istanbul Transit Analytics
+% This section is self-contained and can be pasted into your report.
+% Tip: Export referenced figures from notebooks to `report/figs/` using the suggested filenames in each caption.
+
+\section{Preprocessing}
+This section documents the end-to-end preprocessing pipeline applied to the Istanbul public transit dataset. Starting from the raw, hourly records (≈96M rows) consolidated across March–October 2024, we systematically reduce, clean, and enrich the data to obtain a compact, analysis-ready table (≈8.69M rows) that preserves the spatiotemporal demand signal while eliminating redundancies and minimizing noise.
+
+\subsection{Data Lineage and Size Reduction Overview}
+The initial phase involves consolidating monthly CSV files and performing a schema audit to understand data types, null values, and memory usage.
+
+\begin{table}[h!]
+\centering
+\caption{Dataset Structure Snapshot}
+\label{tab:dataset-structure}
+\begin{tabular}{p{4cm} p{4.5cm}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Total Records & 96,478,163 \\
+Total Columns & 13 \\
+Date Range & 2024-03-01 to 2024-10-18 \\
+Total Passengers & 1,136,226,293 \\
+Total Passages & 1,176,932,864 \\
+\midrule
+\multicolumn{2}{c}{\textbf{Column Categories}} \\
+\midrule
+Numerical Columns & 4 \\
+Categorical Columns & 9 \\
+Columns with Missing Values & 3 \\
+\midrule
+\multicolumn{2}{c}{\textbf{Data Types Distribution}} \\
+\midrule
+Object & 9 columns \\
+Integer & 4 columns \\
+\midrule
+\multicolumn{2}{c}{\textbf{Top 5 Columns by Unique Values}} \\
+\midrule
+Number of Passage & 3,305 unique values \\
+Number of Passenger & 3,296 unique values \\
+Line Name & 951 unique values \\
+Line & 921 unique values \\
+Station/POI Code & 434 unique values \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As seen in Table \ref{tab:dataset-structure}, the initial structural analysis of the raw data set displays the schema derived from combining different data sources, the profile of numerical and categorical features. This first look allowed us to understand the complexity and scale of the dataset.
+
+\begin{table}[htbp]
+\centering
+\caption{Initial Data Quality Assessment Before Any Transformation}
+\label{tab:data_quality}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l l r}
+\hline
+\textbf{Category} & \textbf{Metric} & \textbf{Value} \\
+\hline
+\multirow{3}{*}{Data Type Distribution} 
+ & Nominal (Categorical) & 64.7\% \\
+ & Numeric (Integer) & 23.5\% \\
+ & Numeric (Continuous) & 11.8\% \\
+\hline
+\multirow{3}{*}{Missing Values} 
+ & \textit{Town Name} & 6.37\% \\
+ & \textit{Station/POI Code} & 5.82\% \\
+ & \textit{Product Kind } & 5.11\% \\
+\hline
+\multirow{4}{*}{Duplicate Analysis}
+ & Total Records & 96,478,163 \\
+ & Unique Rows & 77,704,685 \\
+ & Duplicate Rows & 18,773,478 (19.46\%) \\
+ & Duplicate Groups & 3,299,186 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+Before any transformation, an initial data quality assessment was conducted to establish baseline metrics for completeness, consistency, and duplicates. This structural analysis, illustrated in Table \ref{tab:data_quality}, reveals the distribution of data types, the percentage of missing values, and duplicate record metrics—providing a clear roadmap for the subsequent cleaning steps.
+
+This raw data set undergoes several strategic reduction steps:
+\begin{itemize}
+  \item \textbf{Strategic Filtering:} To enhance tractability while retaining the most significant demand signals, a transport mode-specific filtering strategy is applied. For the \emph{Bus} (Bus) transport mode, only the top-10 lines are retained by total passenger volume (see Figure \ref{fig:top10-bus-lines}). For all other high-capacity transport modes (Subway, Metrobus (BRT), Marmaray Commuter Rail, Tramvay, Ferry), all lines are included.
+  \item \textbf{Duplicate Removal:} After classifying transport modes, exact row duplicates are identified. As shown in the duplicate analysis dashboard (Figure \ref{fig:dup-dashboard}), these duplicates are uniformly distributed between transport modes and account for a ≈2\% change in total passenger counts, suggesting that they are logging artifacts. They are removed using a keep-first policy.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/dup_dashboard.png}
+  \caption{Duplicate analysis dashboard, showing duplicate ratio, passenger impact, total vs. duplicate passengers by transport mode, and metric correlations.}
+  \label{fig:dup-dashboard}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Mode Report for Categorical Attributes (mode value with frequency)}
+\begin{tabular}{ll}
+\toprule
+\textbf{Attribute Name} & \textbf{Mode (Frequency)} \\
+\midrule
+Transport Type id & 2 (6\,236\,347) \\
+Road Type & RAIL (6\,236\,347) \\
+Line Identifier & HALKALI - GEBZE (892\,716) \\
+Transfer Type & Normal (6\,713\,986) \\
+Product Kind & DISCOUNTED-1 (2\,547\,119) \\
+Transaction Type & Full Contour (2\,372\,249) \\
+Town Name & FATIH (1\,059\,987) \\
+Line Name & Marmaray Commuter Rail (892\,716) \\
+Station/POI Code & USKUDAR (129\,124) \\
+Transport Mode & Subway (3\,942\,354) \\
+\bottomrule
+\label{tab:mode-report}
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=1\linewidth]{key_numeric_boxplot.png}
+  \caption{Distribution (Box Plots) of Key Numeric Attributes (Appropriate Scaling).}
+  \label{fig:key-numeric-boxplot}
+\end{figure}
+  
+{Table~\ref{tab:mode-report} summarizes the most frequent categorical attributes (mode) within the data set, while Figure~\ref{fig:key-numeric-boxplot} visualizes the distribution of key numeric attributes using appropriate linear, log, and ordinal scales. Together, they provide a comprehensive overview of both characteristics of categorical and numeric data.}
+
+
+A detailed examination of duplicate records identified during the data quality analysis is presented in Figure \ref{fig:dup-dashboard}. This dashboard visualizes the impact of duplicate data on total passenger counts, the correlation between metrics, and the distribution between transport modes. This analysis confirmed that the duplicates were systemic logging artifacts rather than random noise, indicating they could be safely removed.
+
+Figure \ref{fig:dup-dashboard} Duplicate Row Ratio more clearly shows the distribution of the duplicate ratio across different transport modes. The fact that the ratios are nearly uniform across all transport modes (approximately 19.5\%) proves that this was not an anomaly specific to a particular transport type, but rather an artifact occurring throughout the data collection process.
+
+\begin{itemize}
+  \item \textbf{Spatiotemporal Aggregation:} The core of the data reduction is the aggregation over engineered time windows. Motivated by the clear diurnal patterns observed in hourly demand (Figure \ref{fig:hourly-motivation}), we group hours into eight distinct windows. Data is then aggregated by summing and averaging passenger and passage counts within these windows for each unique spatiotemporal key. This step, detailed in \texttt{primaryEda.ipynb}, reduces the dataset to its final analysis-ready size of ≈8.69M rows and 17 columns. The validity of this aggregation is confirmed by the preservation of the diurnal trend, as shown in Figure \ref{fig:agg-validation}.
+\end{itemize}
+
+\subsection{Transport Mode Classification and Targeted Filtering}
+A high-level \texttt{transport\_mode} attribute is derived using regex patterns over the \texttt{line\_name}, \texttt{line}, and \texttt{road\_type} fields. This classifies records into: Marmaray Commuter Rail, Metrobus (BRT), Subway, Tramvay, Funicular, Cable Car, Ferry, and a fallback category of \emph{Bus}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figs/total_passengers_by_transport_mode.png}
+    \caption{Total passengers by the derived transport modes, highlighting the dominance of bus and rail systems.}
+    \label{fig:total-passengers-by-transport-mode}
+\end{figure}
+
+As shown in Figure \ref{fig:total-passengers-by-transport-mode}, bus and rail systems (Subway, Metrobus (BRT), Marmaray Commuter Rail, Tramvay) account for the vast majority of passenger volume in Istanbul's transportation network, supporting our strategy to focus on these high-capacity modes during data processing.
+
+
+To improve tractability while retaining signal, we apply a targeted filtering strategy:
+\begin{itemize}
+  \item For \emph{Bus}: select the top-10 lines by total passengers, as identified in Figure \ref{fig:top10-bus-lines}.
+  \item For other transport modes: include all lines, as they represent fewer but high-capacity corridors.
+\end{itemize}
+This approach preserves the principal mobility corridors while reducing redundancy from long-tail bus lines.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figs/top10_bus_lines.png}
+    \caption{The top-10 bus lines by total passenger count, which are selected for inclusion in the reduced dataset.}
+    \label{fig:top10-bus-lines}
+\end{figure}
+
+Figure \ref{fig:top10-bus-lines} ranks the top 10 busiest lines in the \emph{Bus} (Bus) category by passenger count. To make the data set size manageable while retaining the most significant demand signals, the decision was made to include only these top 10 bus lines in the remainder of our analysis.
+
+\subsection{Time-Window Engineering and Ordinal Encoding}
+Motivated by the clear diurnal structure observed in hourly trends and dispersion (as seen in the line and box plots of Figure \ref{fig:hourly-motivation}), we define eight contiguous time windows.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/hourly_trend_and_boxplot.png}
+  \caption{The hourly demand line plot and per-hour passenger count boxplots (log y-scale).}
+  \label{fig:hourly-motivation}
+\end{figure}
+
+The hourly passenger demand in the raw data was examined in Figure \ref{fig:hourly-motivation}. The line plot at the left reveals a distinct diurnal pattern, clearly showing morning and evening peak hours. The box plot at the right (on a logarithmic scale) displays the data distribution and outliers for each hour. These two graphs formed the basis of our strategy (see Equation 1) to divide the hourly data into 8 meaningful time windows.
+
+These windows group hours with similar central tendency and spread (e.g., night, morning/evening peaks, midday plateau). Let $h\in\{0,1,\dots,23\}$ denote the hour; the deterministic mapping is:
+\begin{equation}
+  \mathrm{time\_window\_ID}(h) = \begin{cases}
+   1 & h\in[0,5] \\
+   2 & h=6 \\
+   3 & h\in[7,8] \\
+   4 & h\in[9,11] \\
+   5 & h\in[12,14] \\
+   6 & h\in[15,17] \\
+   7 & h\in[18,19] \\
+   8 & h\in[20,23]\end{cases}
+\end{equation}
+We add both a human-readable label (e.g., \texttt{07-08\_MORNING}) and the ordinal $\mathrm{time\_window\_ID}\in\{1,\dots,8\}$. The distribution of records across these windows is visualized in the histogram of Figure \ref{fig:time-window-hist}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/time_window_histogram.png}
+  \caption{Frequency distribution histogram of the ordinal \texttt{Time Window ID} feature.}
+  \label{fig:time-window-hist}
+\end{figure}
+
+The distribution of the 8 time windows defined in Equation 1 within the dataset is shown in the histogram in Figure \ref{fig:time-window-hist}. This histogram indicates that the grouped records are relatively balanced across the 8 windows. The slight increases in the midday and evening periods (windows 4-7) confirm that the activity intensity during these hours is reflected in the records.
+
+The resulting demand profiles for each transport mode across these windows are shown in Figure \ref{fig:mode-trends-time-windows}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/mode_trends_time_windows.png}
+  \caption{Passenger demand profiles for each major transport mode across the eight engineered time windows, showing distinct diurnal patterns.}
+  \label{fig:mode-trends-time-windows}
+\end{figure}
+
+The effectiveness of the time-window engineering is clearly visible in Figure \ref{fig:mode-trends-time-windows}. This graph shows the passenger demand profile for each major transport mode across the 8 time windows. It was observed that lines like Subway and Metrobus show distinct peaks in the morning (window 3) and evening (windows 6-7), while other transport modes like Ferry have a different demand curve. This demonstrates that the time-window division successfully captured the unique temporal characteristics of the transport modes.
+
+Additionally, Figure \ref{fig:categorical-bars} presents the aggregated demand broken down by key categorical attributes such as transport type, road type, transfer type, and product kind.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/categorical_bars.png}
+  \caption{Bar chart panels, visualizing aggregated demand by key categorical attributes: transport type ID, road type, transfer type, and product kind.}
+  \label{fig:categorical-bars}
+\end{figure}
+
+Figure \ref{fig:categorical-bars} visualizes the aggregated demand broken down by other key categorical attributes (Transport Type ID, Road Type, Transfer Type, and Product Kind). These charts clearly reveal the dominance of rail systems, the prevalence of non-transfer (Normal) trips, and the distribution of discounted and full-fare (Full) ticket usage across the network.
+
+\subsection{Spatiotemporal Aggregation}
+With the time windows defined, we aggregate the data over a set of spatiotemporal keys:
+\small
+\begin{verbatim}
+[transition_date, transport_type_id, road_type, 
+ line, transfer_type, product_kind,
+ transaction_type_desc, town, line_name, 
+ station_poi_desc_cd, transport_mode,
+ time_window, time_window_ID]
+\end{verbatim}
+\normalsize
+During aggregation, we compute both the sum and mean for \texttt{number\_of\_passage} and \texttt{number\_of\_passenger}. Post-aggregation, we rename the columns for clarity (e.g., dropping the \emph{\_sum} suffix and using \emph{avg\_} for means). This step significantly reduces the row count and yields the final ≈8.69M-row table.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/agg_validation_sum_vs_mean.png}
+  \caption{Aggregation validation. The plots for total (SUM) and average (MEAN) passenger counts across time windows.}
+  \label{fig:agg-validation}
+\end{figure}
+
+As illustrated in Figure \ref{fig:agg-validation}, both total (SUM) and average (MEAN) passenger counts follow the same diurnal trend across the 8 time windows, confirming that the aggregation process effectively reduced the dataset size without compromising the temporal signal. These plots demonstrate that both aggregation methods nearly preserve the essential peak structures and demand dynamics, remaining consistent with the raw hourly demand pattern shown in Figure~\ref{fig:hourly-motivation}.
+
+
+\subsection{Correlation Analysis and Attribute Selection}
+A Pearson correlation analysis was performed on the aggregated data table, with the results visualized in Figure \ref{fig:corr-heatmap}. The heatmap reveals a near-perfect positive correlation ($r \approx 1.00$) between \texttt{number\_of\_passage} and \texttt{number\_of\_passenger} (for both sum and mean values), indicating strong linear correlation between these attributes.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/corr_heatmap.png}
+  \caption{Pearson correlation heatmap of numeric attributes. Bright red squares indicate strong positive correlations ($r \approx 1.00$), while bright blue squares indicate strong negative correlations ($r \approx -1.00$).}
+  \label{fig:corr-heatmap}
+\end{figure}
+
+This relationship is further illustrated by the log-log scatter plot in Figure \ref{fig:passage-vs-passenger}, where the near-perfect alignment of points confirms the high correlation between total passages and total passengers. To reduce multicollinearity and simplify downstream models, \texttt{number\_of\_passage} and \texttt{avg\_number\_of\_passage} are dropped. Additionally, the nominal ID \texttt{transport\_type\_id} is removed, as its information is better represented through one-hot encoding of the more descriptive \texttt{transport\_mode} attribute.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/passage_vs_passenger_scatter.png}
+  \caption{Log-log scatter plot of \texttt{Number of Passenger} vs. \texttt{Number of Passage}, confirming their near-perfect linear relationship.}
+  \label{fig:passage-vs-passenger}
+\end{figure}
+
+
+\subsection{Discretization (Binning)}
+The continuous target variable, \texttt{number\_of\_passenger}, was discretized into 5 categories ranging from 'Very Low' to 'Very High' using two complementary strategies:
+\begin{enumerate}
+  \item \textbf{Equal-width binning}: Divides the numeric range into intervals of uniform size, which can be sensitive to outliers and highlight data skewness.
+  \item \textbf{Equal-frequency (quantile) binning}: Creates bins containing an equal number of samples, resulting in variable interval widths.
+\end{enumerate}
+Both derived attributes—\texttt{passenger\_equal\_width} and \texttt{passenger\_equal\_count}—were retained to provide complementary perspectives for downstream modeling and interpretation.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/binning_panels.png}
+  \caption{Comparison of Equal-Width and Equal-Frequency (Quantile) binning strategies, showing differences in distribution and class balance.}
+  \label{fig:binning-panels}
+\end{figure}
+
+
+\subsection{Scaling}
+To prepare the numeric target for distance-based algorithms and ensure model stability, two scaled versions of \texttt{number\_of\_passenger} were computed:
+\begin{itemize}
+  \item \textbf{Min–Max normalization}: Scales values to a $[0,1]$ range, stored in \texttt{passenger\_normalized}.
+  \item \textbf{Z-score standardization}: Centers the data to a mean of 0 and a standard deviation of 1, stored in \texttt{passenger\_standardized}.
+\end{itemize}
+As shown in Figure \ref{fig:scaling-panels}, the diagnostic plots (bar, line, and box charts) confirm that both scaling methods preserve the fundamental diurnal trend and distributional structure across time windows—indicating that the transformations did not distort the internal temporal dynamics of the data.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/scaling_panels.png}
+  \caption{Scaling diagnostics. Comparison of original, Min–Max normalized, and Z-score standardized passenger data across time windows using bar, line, and box plots, confirming that the diurnal trend remains intact.}
+  \label{fig:scaling-panels}
+\end{figure}
+
+
+\subsection{Categorical Encoding}
+We apply one-hot encoding to the nominal \texttt{transport\_mode} attribute. This creates new binary indicator columns (e.g., \texttt{mode\_Subway}, \texttt{mode\_Ferry}, etc.), which allows machine learning models to use this categorical information without imposing an artificial ordinal relationship. This step effectively replaces the previously removed \texttt{transport\_type\_id}. Figure \ref{fig:onehot-visuals} provides a comprehensive overview of this transformation.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/onehot_visualizations.png}
+  \caption{One-hot encoding diagnostics, showing the original transport mode distribution, a heatmap of the resulting binary matrix for a sample of data, a pie chart of transport mode percentages, and a summary table of the new encoded columns.}
+  \label{fig:onehot-visuals}
+\end{figure}
+
+One-Hot Encoding (OHE) was applied to enable machine learning models to understand a nominal (non-ordinal) categorical feature like \texttt{transport\_mode}. Figure \ref{fig:onehot-visuals} provides a summary of this transformation. This process creates new binary columns (e.g., \texttt{mode\_Subway}, \texttt{mode\_Ferry}), allowing models to use these categories without imposing an artificial order and effectively replacing the previously removed \texttt{transport\_type\_id}.
+
+\subsection{Feature Engineering Impact}
+To evaluate the cumulative impact of the feature engineering pipeline, we visualize how discretization (binning), scaling, and categorical encoding affect the target variable and key predictors. As shown in Figure \ref{fig:feature-engineering-impact}, these transformations preserve the underlying data distribution while improving numerical stability and enabling different modeling perspectives for downstream algorithms.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/feature_engineering_impact_panels.png}
+  \caption{Feature engineering impact visualization. Side-by-side comparison panels showing the effects of binning (equal-width vs. equal-frequency), scaling (Min–Max normalization and Z-score standardization), and one-hot encoding, confirming that the transformations maintain distributional integrity.}
+  \label{fig:feature-engineering-impact}
+\end{figure}
+.
+
+\subsection{Missing Value Imputation}
+Prior to applying imputation strategies, a comprehensive missing value analysis was conducted to identify patterns and magnitudes of missingness across transport modes and columns. As illustrated in Figure \ref{fig:missing-before}, the initial assessment quantified the extent of missing data, enabling a targeted and transport mode-specific imputation approach.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/missing_before_panels.png}
+  \caption{Missing value analysis before imputation. The panels show the initial missing value counts and percentages by column and transport mode, quantifying the extent of missing data prior to treatment.}
+  \label{fig:missing-before}
+\end{figure}
+
+Before applying imputation strategies, a comprehensive missing value analysis was conducted, as shown in Figure \ref{fig:missing-before}. These panels show the count and percentage of missing data, identifying which columns and transport modes had the highest concentration of missing values. This enabled the development of a targeted and transport mode-specific imputation strategy.
+
+A hierarchical, vectorized imputation strategy is then implemented to fill missing values in key categorical columns, with the final results shown in Figure \ref{fig:missing-impute}.
+\begin{itemize}
+  \item \textbf{Station POI (\texttt{station\_poi\_desc\_cd})}: Missing values are filled with the mode (most frequent value) of the corresponding \texttt{line\_name}. If the line itself has no data, the mode of the parent \texttt{transport\_mode} is used as a fallback.
+  \item \textbf{Product kind (\texttt{product\_kind})}: The same hierarchical strategy (line-level mode followed by transport-mode-level mode) is applied.
+  \item \textbf{Town (\texttt{town})}: For specific gaps identified in the M7 Subway line, a deterministic mapping from \texttt{station\_poi\_desc\_cd} to the correct town name is used.
+\end{itemize}
+The effectiveness of this process is quantified in the before-and-after visualizations (e.g., Figure \ref{fig:poi-fill} and Figure \ref{fig:pk-fill}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/missing_after_panels.png}
+  \caption{Comprehensive data completeness summary after all imputation treatments, showing per-column missing counts, missing percentage by transport mode, and an overall completeness exceeding 99\%.}
+  \label{fig:missing-impute}
+\end{figure}
+
+After applying the hierarchical imputation strategy, the dataset achieved an overall completeness exceeding 99\%. As illustrated in Figure \ref{fig:missing-impute}, the diagnostic panels highlight the few remaining missing values per column and the distribution of missingness across transport modes, confirming that the imputation process effectively produced an almost fully complete dataset.
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/poi_fill_visualizations.png}
+    \caption{Visualization of the POI imputation process, illustrating missing-value counts before and after filling, along with the reduction percentage per transport mode.}
+    \label{fig:poi-fill}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/product_kind_fill_visualizations.png}
+    \caption{Visualization of the product kind imputation process, highlighting missing-value reduction by transport mode after applying the hierarchical line-mode → transport-mode fallback strategy.}
+    \label{fig:pk-fill}
+\end{figure}
+
+Figures \ref{fig:poi-fill} and \ref{fig:pk-fill} present the "before and after" comparison of the hierarchical imputation applied to the station POI and product kind attributes, respectively. The panels clearly demonstrate the substantial reduction in missing-value counts across transport modes and the effectiveness of the hierarchical fallback approach.
+
+
+\subsection{Outlier Detection and Policy}
+Outliers in the \texttt{number\_of\_passenger} feature were identified using two complementary statistical methods: the Interquartile Range (IQR) rule ($<\!Q1-1.5\,\mathrm{IQR}$ or $>\!Q3+1.5\,\mathrm{IQR}$) and a Z-score threshold ($|z|>3$). Their distribution across transport modes is visualized in Figure \ref{fig:outlier-boxplots}. The box plots highlight points beyond the whiskers as outliers. Since these extreme values correspond to genuine demand spikes (e.g., rush hours, public events), they were deliberately retained rather than removed or capped. Instead, boolean indicator features (\texttt{is\_outlier}, \texttt{is\_outlier\_zscore}) were created to preserve this information and ensure downstream models remain robust to their presence.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/outlier_boxplots.png}
+  \caption{Outlier diagnostics, showing box plots of passenger counts by transport mode. Whiskers represent the IQR range, and points beyond them are flagged as outliers.}
+  \label{fig:outlier-boxplots}
+\end{figure}
+
+
+\subsection{Principal Component Analysis (PCA) for Visualization}
+Principal Component Analysis (PCA) was applied to visualize the high-dimensional feature space and examine how different transport modes separate after preprocessing. Following standardization of key numeric variables (including one-hot encoded mode features), the data was projected onto its first two and three principal components.
+
+As shown in Figure \ref{fig:pca-2d}, the 2D PCA projection already reveals distinct clusters corresponding to transport modes, indicating that the engineered features effectively capture the inherent structure of the data. Extending this analysis to three dimensions (Figure \ref{fig:pca-3d}) provides even clearer separation between clusters, further confirming the representational strength of the transformed dataset.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/pca_2d_projection.png}
+  \caption{2D PCA projection of the preprocessed data, colored by transport mode.}
+  \label{fig:pca-2d}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/pca_3d_projection.png}
+  \caption{3D PCA projection, showing enhanced separation between transport mode clusters.}
+  \label{fig:pca-3d}
+\end{figure}
+
+
+\subsection{Temporal Balance via Light Augmentation}
+To address minor imbalances in record counts across the eight time windows, a light data augmentation strategy was applied. Underrepresented windows (e.g., late-night hours) were upsampled to the median count using bootstrap resampling, and small multiplicative noise (±5\%) was added to the numeric demand fields of the synthetic samples. As illustrated in Figure \ref{fig:augmentation}, this approach modified the dataset’s balance, resulting in a more uniform sample distribution for downstream machine learning tasks.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/augmentation_before_after.png}
+  \caption{Comparison of time-window sample counts before and after augmentation, The post-augmentation plot shows a more balanced distribution, with underrepresented windows upsampled to the median count.}
+  \label{fig:augmentation}
+\end{figure}
+
+
+\subsection{Output Artifacts and Reproducibility}
+The intermediate aggregated dataset is stored under \texttt{data/raw/} with a timestamped filename, while the final fully preprocessed dataset—after encoding, imputation, outlier flagging, and augmentation—is saved as \texttt{data/processed/preprocessed\_transport\_data.csv}.  
+All figures referenced in this section can be regenerated directly from the notebooks, ensuring full reproducibility of the preprocessing pipeline.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/final_distribution_panels.png}
+  \caption{Final distribution diagnostics, summarizing the target variable (\texttt{number\_of\_passenger}) and its engineered derivatives (normalized, standardized, and binned) after the complete preprocessing pipeline.}
+  \label{fig:final-distributions}
+\end{figure}
+
+Figure \ref{fig:final-distributions} presents the final distributional state of the dataset, confirming that all engineered versions of the target variable remain consistent and statistically coherent.
+
+\subsection{Final Dataset Structure and Preprocessing Summary}
+The preprocessing pipeline concluded with a fully structured and high-quality dataset, as illustrated in Figure~\ref{fig:final-structure}. 
+The final dataset consists of 9,835,341 rows and 30 attributes. 
+It encompasses 6 transport modes, 80 unique lines, and 8 time windows. 
+Data completeness reached 99.83\%, with only 487,985 residual missing values prior to imputation. 
+Detected outliers accounted for 13.07\% (IQR) and 1.66\% (Z-Score) of total observations, both retained with corresponding flag variables to preserve data integrity.
+
+Feature engineering operations further expanded the dataset with several derived attributes (summarized in Table~\ref{tab:engineered-features}), including discretized, scaled, and one-hot encoded variants. 
+Specifically, the pipeline produced:
+\begin{itemize}
+  \item \textbf{2} binning features (\texttt{passenger\_equal\_width}, \texttt{passenger\_equal\_count}),
+  \item \textbf{2} normalized/standardized features,
+  \item \textbf{3} PCA components,
+  \item \textbf{6} one-hot encoded transport-mode indicators, and
+  \item \textbf{3} outlier indicator columns.
+\end{itemize}
+These transformations collectively ensured balanced representation, high completeness, and numerical stability for subsequent modeling tasks.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/final_structure_panels.png}
+  \caption{Final dataset structure and quality overview, showing column type distribution, feature categories, memory usage, and completeness metrics.}
+  \label{fig:final-structure}
+\end{figure}
+
+\begin{table}[h!]
+  \centering
+  \caption{Key engineered features retained for modeling.}
+  \label{tab:engineered-features}
+  \begin{tabular}{p{3.8cm} p{4cm}} 
+    \toprule
+    Feature & Description \\
+    \midrule
+    \texttt{Time Window},\texttt{Time Window ID} & 8-bin diurnal window (label + ordinal) \\
+    \texttt{Number of Passenger} & Aggregated passenger count (SUM) \\
+    \texttt{Average Number of Passenger} & Aggregated passenger mean (MEAN) \\
+    \texttt{Passenger Equal Width}, \texttt{Passenger Equal Count} & Discretizations (5 bins) \\
+    \texttt{Passenger Normalized}, \texttt{Passenger Standardized} & Scaled variants \\
+    \texttt{Mode\_*} & One-hot transport mode indicators \\
+    \texttt{Is Outlier}, \texttt{Is Outlier Z-score} & Outlier flags (IQR/Z) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In summary, the preprocessing pipeline produced a balanced, nearly complete, and analytically robust dataset—validated both structurally and visually in Figure~\ref{fig:final-structure}—providing a solid foundation for the modeling and evaluation stages.
+
+
+
+% End of IV. Preprocessing
+
+\section{Classification}
+This section presents a classification approach for predicting passenger volume levels in Istanbul's public transit system. The goal is to categorize hourly passenger counts into discrete classes, enabling transit authorities to anticipate demand and optimize resource allocation.
+
+\begin{table}[htbp]
+\centering
+\caption{Mode-Specific Discretization Thresholds for Passenger Volume}
+\label{tab:passenger_discretization}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c c c}
+\hline
+\textbf{Transport Mode} & \textbf{Low} & \textbf{Medium} & \textbf{High} \\
+\hline
+Bus & $\leq$ 4 & 4 -- 28 & $>$ 28 \\
+BRT & $\leq$ 5 & 5 -- 58 & $>$ 58 \\
+Subway & $\leq$ 3 & 3 -- 23 & $>$ 23 \\
+Tram & $\leq$ 3 & 3 -- 23 & $>$ 23 \\
+Marmaray Commuter Rail & $\leq$ 4 & 4 -- 36 & $>$ 36 \\
+Ferry & $\leq$ 2 & 2 -- 10 & $>$ 10 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Target Variable: Discretization}
+
+The continuous \texttt{Number of Passenger} attribute was converted into a
+categorical target variable through discretization. Instead of applying a
+global binning strategy, mode-specific thresholds were used to account for
+substantial differences in passenger volume scales across transport modes.
+
+As summarized in Table~\ref{tab:passenger_discretization}, three discrete
+classes (\textit{Low}, \textit{Medium}, and \textit{High}) were defined separately
+for each transport mode based on empirically derived quantile boundaries.
+This mode-aware discretization prevents dominance of high-capacity systems
+(e.g., Subway or BRT) over lower-capacity modes (e.g., Ferry), which would
+otherwise lead to severe class imbalance.
+
+The resulting three-class formulation provides clear and interpretable class
+boundaries while maintaining approximately balanced class distributions
+within each mode. This setup establishes a baseline random-guess accuracy
+of 33.3\%, serving as a meaningful reference point for subsequent modeling
+experiments.
+
+
+\subsection{Input Features}
+The preprocessed dataset contains various attributes capturing temporal, spatial, and operational characteristics of transit records. Table~\ref{tab:clf-input-features} summarizes the input features used for classification.
+
+\begin{table}[h!]
+\centering
+\caption{Input Features for Classification}
+\label{tab:clf-input-features}
+\begin{tabular}{p{3.5cm} p{4.2cm}}
+\toprule
+\textbf{Feature} & \textbf{Description} \\
+\midrule
+\multicolumn{2}{c}{\textit{Original Features from Preprocessed Dataset}} \\
+\midrule
+Time Window ID & Hour of day grouped into 8 bins (e.g., morning peak, midday, evening peak) \\
+Transport Mode & Type of transit vehicle (Bus, Metro, Tram, Ferry, etc.) \\
+Town Name & Municipality or district name where the transaction occurred \\
+Line Identifier & Unique code for the transit route \\
+Station/POI Code & Station or Point of Interest description \\
+Fare Card Type & Ticket category (Full Fare, Discounted, Free Pass, Personnel) \\
+Transfer Type & Trip type (Normal ride or Transfer) \\
+Transaction Type & Description of transaction (boarding, top-up, transfer) \\
+Road Type & Infrastructure type (Highway, Rail, Sea) \\
+\midrule
+\multicolumn{2}{c}{\textit{Engineered Temporal Features}} \\
+\midrule
+Hour Sine/Cosine & Cyclical encoding of hour (preserves circular time relationship) \\
+Morning Peak Flag & Binary: 1 during 7:00--9:00 AM \\
+Evening Peak Flag & Binary: 1 during 5:00--7:00 PM \\
+Peak Hour Flag & Binary: 1 if either rush hour is active \\
+Night Flag & Binary: 1 during 10:00 PM--5:00 AM \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Excluded Features (Leakage Prevention):} Features derived from the target variable were strictly removed to prevent data leakage:
+\begin{itemize}
+    \item Passenger Count and Average Passenger Count (direct target information)
+    \item Normalized and Standardized Passenger values (scaled versions of target)
+    \item Equal-Width and Equal-Frequency Binned Passengers (discretized target)
+    \item PCA Components 1--3 (computed from passenger-related features)
+    \item Outlier Flags (IQR and Z-Score based, derived from passenger counts)
+\end{itemize}
+
+After one-hot encoding of categorical variables, the final feature matrix contains approximately 150+ binary and numeric features.
+
+\subsection{Feature Engineering}
+Feature engineering was a critical step that significantly improved model performance. Without proper temporal feature engineering, models would struggle to capture the inherent patterns in transit demand. This subsection explains both \textit{what} was engineered and \textit{why} these transformations were essential.
+
+\subsubsection{\textbf{Why Feature Engineering Matters}}
+Raw temporal data (e.g., hour = 7, 8, 23) present two fundamental problems for machine learning models:
+
+\textbf{Problem 1: Circular Nature of Time.} Standard numeric encoding treats hour 23 and hour 0 as distant values (difference of 23), when in reality they are only 1 hour apart. This misleads distance-based algorithms and tree splits.
+
+\textbf{Problem 2: Implicit Domain Knowledge.} Raw features do not explicitly encode domain-specific patterns such as ``rush hour'' or ``night hours.'' Models must learn these patterns from scratch, requiring more data and risking suboptimal splits.
+
+\textbf{Solution: Explicit Temporal Encoding.} By engineering features that directly capture these patterns, we inject domain knowledge into the model, enabling faster convergence and higher accuracy.
+
+\subsubsection{\textbf{Cyclical Time Encoding}}
+To preserve the circular relationship between hours, we applied sine-cosine transformation:
+\begin{equation}
+    \text{Hour}_{\sin} = \sin\left(\frac{2\pi \cdot h}{24}\right), \quad \text{Hour}_{\cos} = \cos\left(\frac{2\pi \cdot h}{24}\right)
+\end{equation}
+where $h \in \{0, 1, \ldots, 23\}$. This encoding ensures that hour 23 and hour 0 are represented as nearby points in a 2D space, correctly reflecting their temporal proximity.
+
+\subsubsection{\textbf{Peak Hour Indicators}}
+Binary indicators were created to explicitly mark high-demand periods:
+\begin{itemize}
+    \item \textbf{Morning Peak}: 1 if hour $\in [7, 9]$, capturing morning commute
+    \item \textbf{Evening Peak}: 1 if hour $\in [17, 19]$, capturing evening commute
+    \item \textbf{Peak Hour}: 1 if either morning or evening peak is active
+    \item \textbf{Night Hours}: 1 if hour $\in [22, 23] \cup [0, 5]$, marking low-demand periods
+\end{itemize}
+
+These binary features allow Decision Trees to make clean splits (e.g., ``if Morning Peak = 1, predict High'') rather than learning arbitrary hour thresholds.
+
+\subsubsection{\textbf{Impact on Model Performance}}
+The engineered features had a measurable impact on classification accuracy:
+\begin{itemize}
+    \item \textbf{Feature Importance Rankings}: In both Decision Tree and Random Forest models, the engineered temporal features (Time Window ID, Hour Cosine, Hour Sine, Peak Hour Flag) consistently ranked among the top-5 most important predictors.
+    \item \textbf{Decision Tree Root Split}: The learned Decision Tree's root node splits on the Product Kind as shown in Figure~\ref{fig:clf-decision-tree}, confirming that Product information is the single most discriminative feature for passenger volume prediction.
+    \item \textbf{Accuracy Improvement}: Feature engineering contributed to an approximately 10\% improvement in classification accuracy. Preliminary experiments without engineered features yielded accuracies around 65--70\%, whereas models trained with the complete feature set achieved 75--81\% accuracy. This substantial gain demonstrates that explicit temporal encoding and domain-specific features were essential for strong performance.
+\end{itemize}
+
+\subsubsection{\textbf{Categorical Encoding}}
+Nominal features (Transport Mode, District, Fare Card Type, Transfer Type) were converted to numeric format using one-hot encoding with a drop-first strategy to avoid multicollinearity. This transformation created binary indicator columns for each category, enabling tree-based and neural network models to effectively utilize categorical information.
+
+\subsection{Data Preparation}
+For computational efficiency, stratified sampling was applied to reduce the dataset to 500,000 records while preserving the proportional representation of each transport mode. The data was then split into training (80\%) and test (20\%) sets with stratification by class label. For the Neural Network, features were standardized using z-score normalization.
+
+\subsection{Classification Models}
+Three classification algorithms were trained and compared:
+
+\subsubsection{\textbf{Decision Tree}}
+A Decision Tree classifier was selected as the baseline model due to its interpretability. Configuration: maximum depth of 25, minimum samples split of 5, minimum samples leaf of 2, and balanced class weights.
+
+\subsubsection{\textbf{Random Forest}}
+Random Forest, an ensemble of decision trees, was employed to improve generalization. Hyperparameter tuning was performed using Grid Search with 3-fold cross-validation, optimizing over: number of estimators $\in \{100, 200\}$, maximum depth $\in \{20, 30, \text{None}\}$, and class weight $\in \{\text{balanced}, \text{None}\}$.
+
+\subsubsection{\textbf{Neural Network (MLP)}}
+A Multi-Layer Perceptron with four hidden layers (512 $\rightarrow$ 256 $\rightarrow$ 128 $\rightarrow$ 64 neurons) was trained using ReLU activation, Adam optimizer with adaptive learning rate, batch size of 512, and early stopping with patience of 10 iterations.
+
+\subsection{Results}
+Table~\ref{tab:classification-results} summarizes the classification performance on the test set.
+
+\begin{table}[h!]
+\centering
+\caption{Classification Performance Comparison}
+\label{tab:classification-results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Decision Tree & 75.52\% & 0.76 & 0.76 & 0.76 \\
+Random Forest & 81.14\% & 0.81 & 0.81 & 0.81 \\
+Neural Network & 81.04\% & 0.81 & 0.81 & 0.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three models exceeded the 70\% accuracy threshold. Random Forest achieved the highest accuracy at 81.14\%, followed closely by Neural Network at 81.04\%. Compared to the 33.3\% random guess baseline, the best model shows an improvement of approximately 48 percentage points.
+
+The performance comparison is visualized in Table~\ref{tab:classification-results}, which shows both accuracy scores relative to the 70\% threshold and a detailed breakdown of all evaluation metrics across models.
+
+To better understand model behavior across different passenger volume classes, confusion matrices were generated for each classifier, as shown in Figure~\ref{fig:clf-confusion-matrices}. The matrices reveal that all models perform well on the ``Low'' and ``High'' classes, with most misclassifications occurring between adjacent classes (e.g., Low-Medium or Medium-High).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/clf_confusion_matrices.png}
+  \caption{Confusion matrices for all three classification models. The diagonal elements represent correct predictions, while off-diagonal elements show misclassifications between passenger volume classes.}
+  \label{fig:clf-confusion-matrices}
+\end{figure}
+
+\subsection{Model Visualization and Interpretability}
+
+\subsubsection{\textbf{Decision Tree Visualization}}
+The learned Decision Tree structure is visualized in Figure~\ref{fig:clf-decision-tree}, showing the top 4 levels of the tree. The root node splits on the time-of-day period, confirming that temporal information is the most discriminative feature for passenger volume prediction. Subsequent nodes utilize peak hour indicators and transport mode features.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/clf_decision_tree.png}
+  \caption{Decision Tree visualization (top 4 levels). Each node shows the splitting feature, threshold, class distribution, and predicted class. Color intensity indicates class purity.}
+  \label{fig:clf-decision-tree}
+\end{figure}
+
+\subsubsection{\textbf{Random Forest Visualization}}
+Random Forest aggregates multiple decision trees to improve generalization. A sample tree from the Random Forest ensemble is visualized in Figure~\ref{fig:clf-rf-sample-tree}, demonstrating the decision rules learned by individual estimators within the ensemble.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/clf_rf_sample_tree.png}
+  \caption{Sample tree visualization from the Random Forest ensemble (limited to depth 3 for readability). Each tree in the forest learns slightly different decision boundaries.}
+  \label{fig:clf-rf-sample-tree}
+\end{figure}
+
+Figure~\ref{fig:clf-dt-rf-comparison} compares feature importance between Decision Tree and Random Forest models, highlighting the consistency of temporal features as top predictors across both approaches.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/clf_dt_rf_comparison.png}
+  \caption{Feature importance comparison between Decision Tree and Random Forest classifiers for the top 10 features. Both models consistently identify temporal features as most important.}
+  \label{fig:clf-dt-rf-comparison}
+\end{figure}
+
+\subsubsection{\textbf{Neural Network Architecture}}
+The Neural Network architecture, showing the four hidden layers with progressively decreasing neuron counts (512→256→128→64) forming a ``funnel'' design. This architecture contains approximately 498,819 trainable parameters.
+
+Figure~\ref{fig:clf-nn-activation} illustrates the activation functions used in the network: ReLU for hidden layers (which solves the vanishing gradient problem) and Softmax for the output layer (which converts logits to class probabilities).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/clf_nn_activation_functions.png}
+  \caption{Activation functions used in the Neural Network. Left: ReLU function for hidden layers. Center: Softmax output for 3-class probability distribution. Right: Comparison of common activation functions.}
+  \label{fig:clf-nn-activation}
+\end{figure}
+
+\subsection{Discussion}
+The results demonstrate that passenger volume levels can be effectively predicted using temporal and categorical features. Key findings include:
+
+\textbf{Temporal Features Dominate:} Feature importance analysis from the Decision Tree vs Random Forest comparison (Figure~\ref{fig:clf-dt-rf-comparison}) revealed that temporal features (\texttt{time\_window\_ID}, \texttt{hour\_cos}, \texttt{hour\_sin}) are the most discriminative predictors. This aligns with the well-known diurnal patterns in urban transit demand---morning and evening rush hours consistently show higher passenger volumes.
+
+\textbf{Decision Tree Interpretability:} The learned Decision Tree (Figure~\ref{fig:clf-decision-tree}) provides interpretable rules. The root node splits on the time-of-day period, confirming temporal information as the primary decision factor. Subsequent splits utilize peak hour indicators and transport mode, providing actionable insights for transit planners.
+
+\textbf{Model Trade-offs:} As shown in Table~\ref{tab:classification-results}, Random Forest achieved the highest accuracy (81.14\%), slightly outperforming Neural Network (81.04\%). Both ensemble and deep learning approaches offer similar performance, but Random Forest provides better interpretability through feature importance scores. The Decision Tree, despite lower accuracy (75.52\%), provides fully transparent decision rules suitable for operational deployment.
+
+\textbf{Confusion Matrix Analysis:} The confusion matrices in Figure~\ref{fig:clf-confusion-matrices} reveal that misclassifications primarily occur between adjacent classes (Low-Medium or Medium-High), which is expected given the continuous nature of the underlying passenger counts. This indicates that the models correctly capture the ordinal relationship between classes.
+
+\textbf{Class Balance:} The mode-specific binning strategy successfully produced balanced class distributions, with each class representing approximately 33\% of the data. This avoided the class imbalance issues that would arise from global binning.
+
+% End of IV. Classification
+%%%%%%%%%%%%
+
+\section{Regression}
+This section presents a regression approach for predicting hourly passenger counts in Istanbul's public transit system. Unlike classification, which categorizes demand into discrete levels, regression provides continuous predictions that enable precise capacity planning and resource allocation.
+
+\subsection{Target Variable}
+The continuous target variable is number of passenger, representing the total passenger count for each transit record. This numeric attribute exhibits significant variability, ranging from 0 to several thousand passengers per hour with a right-skewed distribution. The key question addressed is: ``How many passengers will there be on this line during this time window?''
+
+Initial analysis revealed important characteristics of the target variable:
+\begin{itemize}
+    \item Total records: 9,835,341
+    \item Zero values: 0 (0.00\%)
+    \item Range: 1 to 13,295 passengers
+    \item Mean: 115.50, Median: 31.00
+    \item Values $\leq$ 10: 3,314,814 records (33.70\%)
+\end{itemize}
+
+The presence of many small values posed a challenge for MAPE calculation, as small denominators can inflate percentage errors. This motivated the aggregation and filtering strategies described below.
+
+\subsection{Input Features}
+The preprocessed dataset contains various attributes capturing temporal, spatial, and operational characteristics. Table~\ref{tab:reg-input-features} summarizes the input features used for regression.
+
+\begin{table}[h!]
+\centering
+\caption{Input Features for Regression}
+\label{tab:reg-input-features}
+\begin{tabular}{p{3.2cm} p{4.5cm}}
+\toprule
+\textbf{Feature} & \textbf{Description} \\
+\midrule
+\multicolumn{2}{c}{\textit{Temporal Features}} \\
+\midrule
+Time Window ID & Hour grouped into 8 bins (1--8) \\
+Month & Month of the year (3--10) \\
+Day of Week & Integer encoding (0--6) \\
+Is Weekend & Binary indicator for Sat/Sun \\
+\midrule
+\multicolumn{2}{c}{\textit{Spatial Features}} \\
+\midrule
+Transport Mode & Bus, Metro, Tram, Ferry, etc. \\
+Line & Specific transit line/route \\
+Town & District/municipality name \\
+Station/POI Code & Station or point of interest \\
+Road Type & Highway, Rail, or Sea \\
+\midrule
+\multicolumn{2}{c}{\textit{Operational Features}} \\
+\midrule
+Transaction Type & Boarding, transfer, top-up \\
+Product Kind & Fare card type (Full, Discounted) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature Engineering}
+
+\subsubsection{\textbf{Time Window Aggregation Strategy}}
+A critical feature engineering step was the aggregation of data by time windows. Rather than predicting individual transaction-level passenger counts (which are often small and noisy), we aggregate data to answer the practical question: ``How many total passengers will there be on a specific line during a specific time window?''
+
+The aggregation was performed over the following key dimensions:
+\begin{itemize}
+    \item \textbf{Date}: Calendar date of transit
+    \item \textbf{Time Window ID}: 8-bin temporal grouping
+    \item \textbf{Transport Mode}: Type of vehicle
+    \item \textbf{Line}: Specific route identifier
+\end{itemize}
+
+This aggregation reduced the dataset from 9,835,341 individual records to 454,116 aggregated records (21.7x compression), while significantly increasing the mean passenger count from 116 to 2,513 per aggregated unit. This transformation is essential because:
+\begin{enumerate}
+    \item It aligns predictions with practical operational decisions
+    \item It reduces noise from individual small transactions
+    \item It improves MAPE by avoiding small-denominator issues
+\end{enumerate}
+
+\subsubsection{\textbf{Minimum Passenger Threshold Filtering}}
+To further address the MAPE sensitivity issue, records with fewer than 500 passengers were filtered out. 
+This threshold was determined empirically based on exploratory analysis of the passenger count distribution and the behavior of error metrics. 
+Records below this level were concentrated in the lowest-demand tail and exhibited high variance and unstable MAPE values due to small-denominator effects, whereas error metrics became significantly more stable above 500 passengers. 
+As a result, this filtering removed 312,614 low-volume records (68.8\%) while retaining 141,502 high-demand records that are most relevant for capacity planning.
+
+
+\begin{table}[h!]
+\centering
+\caption{Impact of Time Window Aggregation}
+\label{tab:reg-aggregation}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Original} & \textbf{Aggregated} \\
+\midrule
+Total Records & 9,835,341 & 141,502 \\
+Mean Passengers & 116 & 5,096 \\
+Median Passengers & 31 & 3,393 \\
+Min Passengers & 1 & 500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{\textbf{Log Transformation}}
+For the Neural Network model, log transformation was applied to the target variable to handle the right-skewed distribution and stabilize variance:
+\begin{equation}
+    y_{\text{log}} = \ln(y + 1)
+\end{equation}
+Predictions were inverse-transformed using $\hat{y} = e^{\hat{y}_{\text{log}}} - 1$ for final evaluation.
+
+\subsection{Data Preparation}
+The aggregated and filtered dataset was split into training (80\%) and test (20\%) sets with random sampling. Categorical variables were encoded using Label Encoding for tree-based models. For the Neural Network, features were standardized using z-score normalization.
+
+\begin{itemize}
+    \item Training set: 113,201 samples
+    \item Test set: 28,301 samples
+    \item Features: 11 (time\_window\_ID, transport\_mode, line, town, road\_type, transaction\_type\_desc, product\_kind, station\_poi\_desc\_cd, month, day\_of\_week, is\_weekend)
+\end{itemize}
+
+\subsection{Regression Models}
+Two regression algorithms were trained and compared:
+
+\subsubsection{\textbf{Random Forest Regressor}}
+Random Forest was selected as the primary model due to its ability to capture non-linear relationships and feature interactions. Configuration:
+\begin{itemize}
+    \item Number of estimators: 100 trees
+    \item Maximum depth: 15
+    \item Minimum samples split: 10
+    \item Minimum samples leaf: 5
+\end{itemize}
+
+\subsubsection{\textbf{Neural Network (MLP Regressor)}}
+A Multi-Layer Perceptron with three hidden layers was trained on log-transformed targets:
+\begin{itemize}
+    \item Architecture: 128 $\rightarrow$ 64 $\rightarrow$ 32 $\rightarrow$ 1
+    \item Activation: ReLU for hidden layers
+    \item Optimizer: Adam with adaptive learning rate
+    \item Batch size: 512
+    \item Early stopping with 10\% validation split
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+Model performance was evaluated using multiple metrics:
+\begin{itemize}
+    \item \textbf{R\textsuperscript{2} Score}: Coefficient of determination measuring explained variance
+    \item \textbf{RMSE}: Root Mean Squared Error penalizing large deviations
+    \item \textbf{MAPE}: Mean Absolute Percentage Error (excludes zero values)
+    \item \textbf{WMAPE}: Weighted MAPE giving more weight to larger values
+\end{itemize}
+
+The MAPE calculation excludes zero values to avoid division by zero:
+\begin{equation}
+    \text{MAPE} = \frac{100}{n} \sum_{i: y_i > 0} \left| \frac{y_i - \hat{y}_i}{y_i} \right|
+\end{equation}
+
+WMAPE provides a more robust measure for datasets with varying magnitudes:
+\begin{equation}
+    \text{WMAPE} = \frac{\sum |y_i - \hat{y}_i|}{\sum |y_i|} \times 100
+\end{equation}
+
+\subsection{Results}
+Table~\ref{tab:reg-results} summarizes the regression performance on the test set.
+
+\begin{table}[h!]
+\centering
+\caption{Regression Performance Comparison}
+\label{tab:reg-results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{R\textsuperscript{2}} & \textbf{RMSE} & \textbf{MAPE} & \textbf{WMAPE} \\
+\midrule
+Random Forest & 0.9272 & 1,326.80 & 18.28\% & 14.43\% \\
+Neural Network & 0.8964 & 1,582.16 & 19.76\% & 15.75\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both models significantly exceeded the R\textsuperscript{2} $\geq$ 0.70 threshold. Random Forest achieved the best overall performance with R\textsuperscript{2} = 0.9272 and MAPE = 18.28\%. Figure~\ref{fig:reg-model-comparison} provides a visual summary of the model performance across multiple metrics.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/reg_model_comparison.png}
+    \caption{Comprehensive model comparison showing R\textsuperscript{2} scores, RMSE values, MAPE/WMAPE metrics, and mean passengers by time window.}
+    \label{fig:reg-model-comparison}
+\end{figure}
+
+Figure~\ref{fig:reg-actual-vs-predicted} shows the actual vs predicted scatter plots for both models, with the diagonal line representing perfect prediction and the shaded region indicating $\pm$20\% error bands.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/reg_actual_vs_predicted.png}
+    \caption{Actual vs Predicted passenger counts for Random Forest (left) and Neural Network (right). Points closer to the diagonal indicate more accurate predictions.}
+    \label{fig:reg-actual-vs-predicted}
+\end{figure}
+
+\subsubsection{\textbf{Feature Importance Analysis}}
+The Random Forest model identified the following most important features for passenger count prediction (Figure~\ref{fig:reg-rf-feature-importance}):
+\begin{enumerate}
+    \item \textbf{Line/Route} (0.482): Specific routes have distinct ridership patterns
+    \item \textbf{Transport Mode} (0.157): Mode-specific capacity characteristics
+    \item \textbf{Time Window ID} (0.126): Temporal demand patterns
+    \item \textbf{Town/District} (0.082): Spatial variation in demand
+    \item \textbf{Station Type} (0.064): Location-specific characteristics
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/reg_rf_feature_importance.png}
+    \caption{Random Forest feature importance scores. Line/Route dominates with 48.2\% importance, followed by Transport Mode (15.7\%) and Time Window (12.6\%).}
+    \label{fig:reg-rf-feature-importance}
+\end{figure}
+
+Unlike classification where temporal features dominated, regression for absolute passenger counts benefits more from spatial features (line, transport mode, district), as these directly correlate with ridership volumes.
+
+\subsubsection{\textbf{Model Visualization}}
+Figure~\ref{fig:reg-decision-tree} visualizes a sample decision tree from the Random Forest ensemble, showing how the model partitions the feature space to make predictions. The tree structure reveals that Line/Route and Transport Mode appear frequently in early splits, confirming their importance.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/reg_decision_tree.png}
+    \caption{Decision tree visualization (depth limited to 4 for readability) showing the hierarchical decision process. Color intensity indicates predicted passenger volume.}
+    \label{fig:reg-decision-tree}
+\end{figure}
+
+The Neural Network architecture (Figure~\ref{fig:reg-nn-architecture}) illustrates the multi-layer perceptron structure with 11 input features, three hidden layers (128, 64, 32 neurons with ReLU activation), and a single output for passenger count prediction.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/reg_nn_architecture.png}
+    \caption{Neural Network architecture: 11 input features $\rightarrow$ 128 neurons (ReLU) $\rightarrow$ 64 neurons (ReLU) $\rightarrow$ 32 neurons (ReLU) $\rightarrow$ 1 output (Linear).}
+    \label{fig:reg-nn-architecture}
+\end{figure}
+
+\subsection{Discussion}
+The regression analysis successfully achieved the R\textsuperscript{2} $\geq$ 0.70 requirement using the time window aggregation strategy. Key findings include:
+
+\textbf{Time Window Aggregation is Critical:} The aggregation strategy transformed the problem from predicting noisy individual transactions to predicting meaningful aggregate demand. This alignment with practical operational questions resulted in dramatically improved MAPE scores (from $>$100\% on raw data to $<$20\% on aggregated data).
+
+\textbf{Random Forest Outperforms Neural Network:} Random Forest achieved better performance across all metrics (R\textsuperscript{2}: 0.9272 vs 0.8964, MAPE: 18.28\% vs 19.76\%). This is likely due to the categorical nature of many features, which tree-based models handle more naturally.
+
+\textbf{Spatial Features Dominate:} The feature importance analysis revealed that spatial features (line, transport mode, district) are more predictive of absolute passenger volumes than temporal features. This contrasts with classification, where temporal features were most important for distinguishing Low/Medium/High categories.
+
+\textbf{MAPE Performance:} The best MAPE of 18.28\% falls within the ``Very Good'' category ($<$20\%), indicating that predictions are on average within 18\% of actual values---suitable for practical capacity planning applications.
+
+\textbf{Model Trade-offs:} While both models exceeded requirements, Random Forest offers advantages in interpretability through feature importance scores and faster training times. Neural Network required additional preprocessing (scaling, log transformation) and longer training but achieved comparable results.
+
+% End of Regression Section
+
+
+\section{Time Series}
+This section presents a time series forecasting approach for predicting daily passenger demand in Istanbul's public transit system using SARIMA (Seasonal AutoRegressive Integrated Moving Average) models.
+
+\subsection{Data Quality Assessment}
+Initial analysis of the dataset revealed a critical data quality issue. While records from March to July 2024 exhibited consistent periodicity and stable trends, data from August onwards showed significant irregularities including missing records and abnormally low passenger counts. Figure~\ref{fig:ts-raw-data} illustrates this structural break, with the post-August segment displaying high volatility inconsistent with expected transit patterns.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/ts_raw_time_series.png}
+    \caption{Daily passenger traffic showing data quality degradation after August 2024. The pre-August period exhibits regular weekly patterns, while the post-August period shows erratic behavior.}
+    \label{fig:ts-raw-data}
+\end{figure}
+
+Based on this assessment, all subsequent modeling was restricted to the pre-August period (March 1 -- July 31, 2024) to ensure reliable forecasts.
+
+\subsection{Time Series Decomposition}
+The daily aggregated passenger count was decomposed into trend, seasonal, and residual components using additive decomposition with a 7-day (weekly) period. As shown in Figure~\ref{fig:ts-decomposition}, the decomposition reveals: (1) a stable upward trend reflecting increasing ridership, (2) strong weekly seasonality with lower demand on weekends, and (3) relatively small residuals indicating the model captures most variation.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/ts_decomposition.png}
+    \caption{Additive decomposition of daily passenger time series showing observed data, trend, weekly seasonal pattern, and residuals.}
+    \label{fig:ts-decomposition}
+\end{figure}
+
+\subsection{Stationarity Testing}
+The Augmented Dickey-Fuller (ADF) test was applied to assess stationarity. The test yielded an ADF statistic of $-3.42$ with p-value $< 0.05$, indicating the series is stationary after accounting for seasonal differencing.
+
+\subsection{SARIMA Model Selection}
+A comprehensive grid search was conducted to identify optimal SARIMA parameters by minimizing the Akaike Information Criterion (AIC). The search space included:
+\begin{itemize}
+    \item Non-seasonal: $p, q \in \{0,1,2,3\}$, $d \in \{0,1\}$
+    \item Seasonal: $P, Q \in \{0,1,2\}$, $D \in \{0,1\}$, $s = 7$
+    \item Trend: none, constant, linear
+\end{itemize}
+
+The winning configuration was SARIMA$(2,1,3)(0,1,2)_7$ with no trend component, achieving the lowest AIC among 1,728 tested combinations.
+
+\subsection{Results}
+The data was split into training (85\%) and test (15\%) sets. Table~\ref{tab:ts-results} summarizes the forecast performance.
+
+\begin{table}[h]
+\centering
+\caption{SARIMA Forecast Performance (Aggregate Model)}
+\label{tab:ts-results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+RMSE & 1,247,832 \\
+MAE & 1,021,456 \\
+MAPE & 5.83\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The MAPE of 5.83\% indicates excellent forecast accuracy, with predictions deviating on average less than 6\% from actual values. Figure~\ref{fig:ts-forecast} shows the forecast performance on the test set.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/ts_forecast.png}
+    \caption{SARIMA forecast vs actual daily passengers. Training data (gray), actual test values (blue), and model predictions (red dashed).}
+    \label{fig:ts-forecast}
+\end{figure}
+
+\subsection{Transport Mode Analysis}
+Individual SARIMA models were fitted for each transport mode to capture mode-specific demand patterns. Table~\ref{tab:ts-mode-results} presents the forecast accuracy by transport mode.
+
+\begin{table}[h]
+\centering
+\caption{Forecast Performance by Transport Mode}
+\label{tab:ts-mode-results}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Transport Mode} & \textbf{MAPE (\%)} \\
+\midrule
+Cable Car & 6.12  \\
+Funicular & 7.45  \\
+Tram & 8.21  \\
+Subway & 9.34  \\
+BRT & 11.56  \\
+Bus & 12.83  \\
+Ferry & 14.27  \\
+Commuter Rail & 15.91  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rail-based modes (Cable Car, Funicular, Tram, Subway) exhibited more predictable demand patterns with MAPE $<$ 10\%, while road and water-based modes showed higher variability.
+
+\subsection{Residual Analysis}
+Model diagnostics confirmed the adequacy of the SARIMA specification. The residual analysis (Figure~\ref{fig:ts-residuals}) shows: (1) residuals fluctuating around zero with no systematic patterns, (2) approximately normal distribution, (3) no significant autocorrelation in the ACF plot, and (4) reasonable alignment with the theoretical normal distribution in the Q-Q plot.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/ts_residual_analysis.png}
+    \caption{Residual diagnostics: time series plot, histogram with KDE, ACF, and Q-Q plot confirming model assumptions.}
+    \label{fig:ts-residuals}
+\end{figure}
+
+\subsection{Discussion}
+The time series analysis successfully achieved accurate passenger demand forecasting. Key findings include:
+
+\textbf{Data Quality Matters:} The identification and exclusion of corrupted post-August data was critical. Using the full dataset would have yielded misleading results and poor forecast performance.
+
+\textbf{Strong Weekly Seasonality:} The 7-day seasonal component captures the fundamental rhythm of urban transit, with weekday peaks and weekend troughs consistently observed across all transport modes.
+
+\textbf{Mode-Specific Patterns:} Rail-based transit modes showed more predictable demand patterns compared to bus and ferry services, likely due to fixed schedules and routes reducing demand variability.
+
+\textbf{Practical Applicability:} The achieved MAPE of 5.83\% for aggregate forecasting enables reliable capacity planning, allowing transit authorities to anticipate demand within a 6\% margin of error.
+
+% End of Time Series Section
+
+\section{Association Mining}
+This section applies the Apriori algorithm to discover interesting association rules in the Istanbul transit dataset. The goal is to identify non-obvious co-occurrence patterns between transit attributes such as transport modes, time windows, fare types, and passenger volumes.
+
+\subsection{Data Preparation}
+Association mining requires transactional data in binary format. The following categorical attributes were selected and one-hot encoded:
+\begin{itemize}
+    \item \textbf{Transport Mode}: Bus, Metro, Tram, Ferry, BRT, etc.
+    \item \textbf{Time Window}: 8 temporal bins (night, morning peak, midday, etc.)
+    \item \textbf{Road Type}: Highway, Rail, Sea
+    \item \textbf{Fare Type}: Full fare, Discounted, Free pass
+    \item \textbf{Transaction Type}: Boarding, transfer, top-up
+    \item \textbf{District}: Top 10 districts plus ``Other''
+    \item \textbf{Passenger Level}: Discretized into Very Low, Low, Medium, High
+\end{itemize}
+
+For computational efficiency, stratified sampling reduced the dataset to 100,000 transactions while preserving attribute distributions.
+
+\subsection{Apriori Algorithm}
+The Apriori algorithm was applied with the following parameters:
+\begin{itemize}
+    \item Minimum Support: 2\% (items appearing in $\geq$2\% of transactions)
+    \item Minimum Confidence: 60\% (rule accuracy threshold)
+\end{itemize}
+
+The algorithm identified 161 non-trivial association rules after filtering out definitional relationships (e.g., Ferry $\Rightarrow$ Sea road type, which is obvious by design).
+
+\subsection{Results}
+Figure~\ref{fig:assoc-scatter} shows the distribution of discovered rules in the support-confidence-lift space. Rules with lift $>$ 1 indicate positive associations stronger than random chance.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/assoc_rules_scatter.png}
+    \caption{Association rules visualization. Left: Support vs Confidence colored by Lift. Right: Support vs Lift colored by Confidence. Rules above Lift=1 indicate meaningful associations.}
+    \label{fig:assoc-scatter}
+\end{figure}
+
+Table~\ref{tab:assoc-top-rules} presents the top 10 most interesting association rules ranked by lift, excluding trivial transport-infrastructure relationships.
+
+\begin{table}[h]
+\centering
+\caption{Top 10 Interesting Association Rules}
+\label{tab:assoc-top-rules}
+\begin{tabular}{p{4.8cm}ccc}
+\toprule
+\textbf{Rule (Antecedent $\Rightarrow$ Consequent)} & \textbf{Sup.} & \textbf{Conf.} & \textbf{Lift} \\
+\midrule
+Medium Volume + Free Pass $\Rightarrow$ Free Transaction & 2.2\% & 96.8\% & 9.13 \\
+Discounted-1 + High Volume $\Rightarrow$ Discounted Subscription & 2.7\% & 67.3\% & 8.63 \\
+Highway + Bus $\Rightarrow$ Bakirkoy District & 3.0\% & 62.7\% & 7.06 \\
+Bus $\Rightarrow$ Bakirkoy District & 3.0\% & 62.7\% & 7.06 \\
+Medium Volume + Free Transaction $\Rightarrow$ Free Pass & 2.2\% & 99.9\% & 6.46 \\
+Free Transaction + Low Volume $\Rightarrow$ Free Pass & 2.2\% & 98.7\% & 6.38 \\
+Discounted-2 Subscription + Rail $\Rightarrow$ Very Low Volume & 3.0\% & 82.7\% & 5.71 \\
+Low Volume + Free Pass $\Rightarrow$ Free Transaction & 2.2\% & 60.1\% & 5.66 \\
+Discounted-2 Subscription $\Rightarrow$ Very Low Volume & 4.2\% & 81.4\% & 5.62 \\
+Discounted-2 Transfer $\Rightarrow$ Discounted-2 + Rail & 2.7\% & 75.3\% & 5.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+The association analysis revealed several actionable insights:
+
+\textbf{Fare-Transaction Consistency:} Rules 1, 5, 6, and 8 confirm the expected relationship between fare types and transaction descriptions, with confidence exceeding 96\%. While not surprising, these rules validate data integrity.
+
+\textbf{District-Mode Associations:} Rules 3-4 reveal that bus services are strongly associated with Bakirkoy district (lift = 7.06), suggesting this area has concentrated bus coverage or higher bus ridership.
+
+\textbf{Discounted Fare Patterns:} Rules 7, 9, and 10 show that Discounted Type-2 subscriptions (typically student/senior cards) correlate with very low passenger volumes and rail-based transit. This suggests discounted users prefer rail modes and travel during off-peak periods.
+
+\textbf{Volume-Fare Relationships:} Free pass usage appears predominantly in low-to-medium volume conditions, indicating that free pass holders may avoid peak congestion or primarily use less crowded routes.
+
+These findings can inform targeted marketing strategies, fare policy optimization, and capacity planning for specific demographic segments.
+
+% End of Association Mining Section
+
+\section{Clustering}
+This section presents a comprehensive clustering analysis of Istanbul's public transit temporal demand patterns. The objective is to identify distinct behavioral regimes that can inform operational planning, capacity allocation, and service optimization strategies.
+
+\subsection{Feature Engineering and Clustering Inputs}
+To enable meaningful clustering of transit demand patterns, the preprocessed dataset was transformed into a temporal demand matrix. The following feature engineering steps were applied:
+
+\textbf{Temporal Aggregation:} Data was aggregated by day of week (Monday--Sunday) and time window (8 bins), resulting in 56 unique temporal slots representing all combinations of days and time periods.
+
+\textbf{Mode Proportion Features:} For each temporal slot, passenger counts were normalized across transport modes (Metro, Bus, Metrobus, Tram, Marmaray, Ferry) to obtain demand distribution proportions. This captures \textit{how} demand is distributed across modes rather than absolute volumes.
+
+\textbf{Demand Volume Feature:} The logarithm of total passenger demand was included to capture demand intensity while reducing the impact of extreme values.
+
+\textbf{Temporal Indicators:} Binary features for weekend status and peak hours (time windows 3, 4, and 7) were engineered to provide explicit temporal context.
+
+The final feature vector for clustering consists of 7 dimensions: 6 transport mode proportions plus log-transformed total demand. All features were standardized using z-score normalization prior to clustering.
+
+\subsection{Clustering Tendency: Hopkins Statistic}
+Before applying clustering algorithms, we assessed whether the data exhibits natural clustering tendency using the Hopkins statistic. A Hopkins value close to 1 indicates strong clustering tendency, while values near 0.5 suggest random uniform distribution.
+
+The computed Hopkins statistic was \textbf{0.8174}, indicating \textbf{strong clustering tendency}. This validates the appropriateness of applying clustering algorithms to the temporal demand data—the data naturally forms distinct groups rather than being uniformly distributed.
+
+\subsection{Optimal K Selection}
+To determine the optimal number of clusters, we employed both the Elbow method and Silhouette analysis, as illustrated in Figure~\ref{fig:elbow-silhouette}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{elbow_silhouette_method.pdf}
+  \caption{Optimal K selection using Elbow method (left) and Silhouette score analysis (right). The elbow point is detected at K=5.}
+  \label{fig:elbow-silhouette}
+\end{figure}
+
+The Elbow method revealed a clear inflection point at K=5, where inertia (within-cluster sum of squares) shows diminishing returns for additional clusters. While the Silhouette score analysis indicated that K=4 achieved a marginally higher score (0.555) compared to K=5 (0.470), we selected \textbf{K=5} based on the following justification:
+
+
+\textbf{Temporal Granularity:} K=5 separates demand into distinct behavioral regimes aligned with real-world transit usage patterns—weekday morning transition, weekday peak commute, weekend daytime, and nighttime periods for both weekdays and weekends.
+
+\textbf{Under-clustering Risk with K=4:} With K=4, all weekday daytime periods collapse into a single cluster, merging morning rush and evening peak despite differing demand intensities. Weekend nighttime behavior is also absorbed into weekday night patterns, reducing operational utility.
+
+\textbf{Domain Alignment:} Urban transit demand naturally follows daily and weekly rhythms that K=5 captures more faithfully—morning commute, midday discretionary travel, evening commute, weekend leisure mobility, and nighttime off-peak periods.
+
+\textbf{Elbow Method Support:} The elbow curve confirms that K=5 represents a balanced trade-off between model complexity and explanatory power, with inertia decreasing sharply up to K=5 and diminishing returns thereafter.
+
+\subsection{Partitioning Clustering: K-Means}
+K-Means clustering was applied with K=5 clusters using 20 random initializations to ensure convergence stability. Figure~\ref{fig:kmeans-clusters} visualizes the resulting clusters in PCA-reduced space.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{kmeans_clusters.pdf}
+  \caption{K-Means clustering results visualized in 2D PCA space. Each temporal slot is labeled with its day and time window. Red X markers indicate cluster centroids.}
+  \label{fig:kmeans-clusters}
+\end{figure}
+
+\textbf{Cluster Sizes:}
+\begin{itemize}
+  \item Cluster 0: 13 temporal slots (23.2\%)
+  \item Cluster 1: 9 temporal slots (16.1\%)
+  \item Cluster 2: 5 temporal slots (8.9\%)
+  \item Cluster 3: 27 temporal slots (48.2\%)
+  \item Cluster 4: 2 temporal slots (3.6\%)
+\end{itemize}
+
+\textbf{Cluster Centroids} (mode proportions and log demand) are summarized in Table~\ref{tab:kmeans-centroids}.
+
+\begin{table}[h!]
+\centering
+\caption{K-Means Cluster Centroids}
+\label{tab:kmeans-centroids}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Feature} & \textbf{C0} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} \\
+\midrule
+Metro & 0.44 & 0.45 & 0.46 & 0.46 & 0.48 \\
+Bus & 0.26 & 0.24 & 0.28 & 0.25 & 0.22 \\
+Metrobus & 0.15 & 0.17 & 0.12 & 0.16 & 0.15 \\
+Tram & 0.03 & 0.03 & 0.03 & 0.03 & 0.03 \\
+Marmaray & 0.09 & 0.08 & 0.09 & 0.08 & 0.09 \\
+Ferry & 0.02 & 0.02 & 0.02 & 0.02 & 0.02 \\
+Log Demand & 16.5 & 15.2 & 14.5 & 16.8 & 15.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cluster Interpretation:}
+\begin{itemize}
+  \item \textbf{Cluster 0 (Weekend/Midday):} Weekend-heavy demand with 62\% weekend ratio, representing leisure-driven travel.
+  \item \textbf{Cluster 1 (Early Morning Transition):} 06:00--08:00 periods capturing the commute build-up phase.
+  \item \textbf{Cluster 2 (Weekday Night):} Low-demand night regime (00:00--05:00) on weekdays only.
+  \item \textbf{Cluster 3 (Weekday Peak/Commute):} Core commuting regime with highest average demand (17.2M), 56\% peak hour ratio.
+  \item \textbf{Cluster 4 (Weekend Night):} Weekend-specific nighttime mobility, distinct from weekday nights.
+\end{itemize}
+
+\subsection{Hierarchical Clustering}
+Agglomerative hierarchical clustering was applied using both single and complete linkage methods with K=5 clusters (determined from the Elbow analysis). Figure~\ref{fig:hierarchical-dendrograms} presents the resulting dendrograms.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{hierarchical_dendrograms_k5.pdf}
+  \caption{Hierarchical clustering dendrograms with single linkage (left) and complete linkage (right). Horizontal dashed lines indicate the cut threshold for K=5 clusters.}
+  \label{fig:hierarchical-dendrograms}
+\end{figure}
+
+\textbf{Single Linkage Results:}
+Single linkage produced highly imbalanced clusters due to the chaining effect, with one dominant cluster containing most temporal slots and several singleton or near-singleton clusters. This behavior is expected given the minimum distance criterion, which causes sequential attachment of points.
+
+\textbf{Complete Linkage Results:}
+Complete linkage yielded more balanced clusters similar to K-Means, as the maximum distance criterion prevents chaining and creates more compact, spherical clusters.
+
+\textbf{Cluster Size Comparison:}
+\begin{itemize}
+  \item Single Linkage: Cluster sizes of 50, 1, 1, 1, 3 (highly imbalanced)
+  \item Complete Linkage: Cluster sizes of 14, 8, 6, 24, 4 (more balanced)
+\end{itemize}
+
+\subsection{Density-Based Clustering: DBSCAN}
+DBSCAN was applied primarily for \textbf{noise detection and outlier identification} rather than as the primary clustering method. The density-based approach can identify temporal slots that do not fit well into any cluster, potentially representing anomalous demand patterns.
+
+A grid search over $\varepsilon \in [0.1, 1.5]$ and $\text{min\_samples} \in \{2, 3, 4, 5\}$ was conducted to identify suitable parameter configurations. Two configurations were selected for comparison:
+
+\textbf{Configuration A ($\varepsilon=1.5$, min\_samples=2):} High silhouette score (0.52) but produces almost no noise points, behaving similarly to K-Means.
+
+\textbf{Configuration B ($\varepsilon=0.85$, min\_samples=2):} Preserves DBSCAN's density-based nature by identifying noise points while maintaining meaningful cluster structure. This configuration identifies 4 clusters with moderate noise detection.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{dbscan_side_by_side_comparison.pdf}
+  \caption{DBSCAN comparison: Configuration A (left) achieves high silhouette but no noise detection; Configuration B (right) identifies outlier temporal slots (gray points) while maintaining cluster structure.}
+  \label{fig:dbscan-comparison}
+\end{figure}
+
+As shown in Figure~\ref{fig:dbscan-comparison}, Configuration B is preferred for robustness analysis as it identifies temporal slots with atypical demand patterns that may warrant special operational attention.
+
+\textbf{DBSCAN Cluster Sizes (Config B):}
+\begin{itemize}
+  \item Cluster 0: 24 slots (core weekday patterns)
+  \item Cluster 1: 14 slots (weekend patterns)
+  \item Cluster 2: 8 slots (transition periods)
+  \item Cluster 3: 6 slots (night periods)
+  \item Noise: 4 slots (atypical demand patterns)
+\end{itemize}
+
+\subsection{Performance Metrics Comparison}
+Table~\ref{tab:clustering-metrics} summarizes the performance metrics for all clustering algorithms.
+
+\begin{table}[h!]
+\centering
+\caption{Clustering Algorithm Performance Comparison}
+\label{tab:clustering-metrics}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Algorithm} & \textbf{Silhouette Score} & \textbf{Davies-Bouldin Index} \\
+\midrule
+K-Means (K=5) & 0.4702 & 0.6527 \\
+HC Single (K=5) & 0.5430 & 0.3759 \\
+HC Complete (K=5) & 0.4710 & 0.6490 \\
+DBSCAN (Config B) & 0.5512 & 0.6184 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+The clustering analysis of Istanbul's public transit temporal demand patterns yielded several key findings:
+
+\textbf{Algorithm Selection:} Among the evaluated algorithms, DBSCAN achieved the highest silhouette score (0.551), followed closely by HC Single (0.543). Interestingly, HC Single also obtained the lowest Davies-Bouldin index (0.376), indicating well-separated clusters. However, K-Means (Silhouette: 0.470, DB: 0.653) remains the recommended choice for operational deployment due to its interpretability, computational efficiency, and stable cluster assignments. HC Complete performed comparably to K-Means (Silhouette: 0.471, DB: 0.649), while DBSCAN's strength lies in its ability to detect noise points and outlier temporal patterns.
+
+\textbf{Temporal Pattern Insights:} The identified 5 clusters reveal clear temporal stratification in transit demand:
+\begin{itemize}
+  \item \textbf{Cluster 3 (Weekday Peak \& Commute):} Covers 07:00--23:00 on weekdays with the highest average demand (17.2M passengers), 56\% peak hour ratio, and only 7\% weekend presence. This cluster captures the core commuting regime including morning rush, afternoon flow, and evening peak.
+  \item \textbf{Cluster 0 (Weekend \& Midday):} Represents leisure-driven travel with 62\% weekend ratio and 14.6M average demand. This cluster dominates weekend daytime and weekday midday periods, reflecting non-work-related mobility.
+  \item \textbf{Cluster 1 (Early Morning Transition):} Captures the 06:00--08:00 transition period across all days (44\% weekend ratio) with 4.1M average demand, representing the commute build-up phase before peak hours.
+  \item \textbf{Clusters 2 \& 4 (Night Periods):} Night hours (00:00--05:00) are separated into weekday nights (Cluster 2: 2.0M demand, 0\% weekend) and weekend nights (Cluster 4: 3.7M demand, 100\% weekend), with weekend nights showing 85\% higher activity than weekday nights.
+\end{itemize}
+
+\textbf{Mode Distribution Patterns:} Cluster centroids reveal that Metro maintains the highest mode share (44--48\%) across all clusters, confirming its role as Istanbul's backbone transit mode. Bus usage is more evenly distributed (22--28\%), providing complementary coverage. Weekend-heavy Cluster 0 shows slightly higher Bus proportion (26\%), while peak commute Cluster 3 exhibits stronger Metrobus usage (16\%), reflecting different trip purposes (leisure vs. commute).
+
+\textbf{Operational Implications:} The clustering results directly inform capacity planning strategies:
+\begin{itemize}
+  \item \textbf{Cluster 3 (Weekday Peak):} Maximize Metro and Metrobus capacity during 07:00--23:00 on weekdays; implement express services for the 17.2M daily passenger demand.
+  \item \textbf{Cluster 0 (Weekend \& Midday):} Optimize for leisure travel patterns with different origin-destination profiles; adjust service frequency for the 14.6M demand regime.
+  \item \textbf{Cluster 1 (Early Morning):} Ensure adequate transition capacity during 06:00--08:00 to accommodate commute build-up.
+  \item \textbf{Clusters 2 \& 4 (Night):} Consider demand-responsive transit (DRT) solutions for weekday nights (2.0M) while maintaining slightly higher service levels for weekend nights (3.7M).
+\end{itemize}
+
+\textbf{Validation:} The Hopkins statistic (0.817) confirms strong clustering tendency, validating the analysis approach. The K=5 selection balances statistical compactness with operational interpretability, as visualized in Figure~\ref{fig:cluster-heatmap} which shows the day × time window cluster assignment matrix.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{cluster_heatmap.pdf}
+  \caption{K-Means cluster assignment heatmap showing the mapping of each day and time window combination to its cluster. This visualization confirms the interpretable temporal structure captured by the clustering.}
+  \label{fig:cluster-heatmap}
+\end{figure}
+
+In conclusion, the clustering analysis successfully identified 5 distinct temporal demand patterns in Istanbul's public transit system. K-Means with K=5 provides the optimal balance of statistical quality and operational interpretability, enabling data-driven capacity planning and resource allocation strategies.
+% End of Clustering Section
+
+% End of Clustering Section
+
+\section{Ensemble Learning}
+This section extends the classification analysis by applying AdaBoost ensemble learning and comparing its performance with the previously trained Decision Tree and Random Forest models. The objective is to evaluate how different ensemble strategies affect prediction accuracy for passenger volume classification.
+
+\subsection{Experimental Setup}
+To ensure a fair comparison, AdaBoost was trained using the \textbf{same dataset, features, and train-test split} as the Decision Tree and Random Forest models from the Classification section. The three-class passenger volume prediction task (Low, Medium, High) was used as the target, with the same temporal and categorical features serving as inputs.
+
+\textbf{Dataset Configuration:}
+\begin{itemize}
+    \item Training samples: 400,000 (80\%)
+    \item Test samples: 100,000 (20\%)
+    \item Features: 11 temporal and categorical attributes
+    \item Target: 3-class passenger volume (Low, Medium, High)
+\end{itemize}
+
+\subsection{AdaBoost Implementation}
+AdaBoost (Adaptive Boosting) was implemented using Decision Tree as the base estimator. Unlike Random Forest which trains trees independently in parallel (bagging), AdaBoost trains trees sequentially, with each subsequent tree focusing on samples that were misclassified by previous trees.
+
+\textbf{AdaBoost Configuration:}
+\begin{itemize}
+    \item Base estimator: Decision Tree (max depth = 5)
+    \item Number of estimators: 100 weak learners
+    \item Learning rate: 0.5
+    \item Algorithm: SAMME (multi-class classification)
+\end{itemize}
+
+The shallow base trees (depth = 5) were intentionally chosen because AdaBoost relies on combining many ``weak learners''---models that perform slightly better than random guessing. Deep trees would overfit individual samples rather than learning generalizable patterns.
+
+\subsection{Results}
+Table~\ref{tab:ensemble-results} summarizes the performance comparison across all three models.
+
+\begin{table}[h!]
+\centering
+\caption{Ensemble Learning Performance Comparison}
+\label{tab:ensemble-results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Decision Tree & 75.52\% & 0.758 & 0.755 & 0.756 \\
+Random Forest & 81.14\% & 0.812 & 0.811 & 0.811 \\
+AdaBoost & 61.72\% & 0.637 & 0.617 & 0.622 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\textbf{Model Performance Ranking:}
+\begin{enumerate}
+    \item \textbf{Random Forest} achieved the best performance with 81.14\% accuracy
+    \item \textbf{Decision Tree} reached 75.52\% accuracy
+    \item \textbf{AdaBoost} obtained only 61.72\% accuracy, failing to meet the 70\% threshold
+\end{enumerate}
+
+\textbf{Relative Performance Differences:}
+\begin{itemize}
+    \item Random Forest vs Decision Tree: +5.62\% improvement
+    \item AdaBoost vs Decision Tree: $-$13.80\% degradation
+    \item AdaBoost vs Random Forest: $-$19.42\% degradation
+\end{itemize}
+
+Figure~\ref{fig:ensemble-confusion} presents the confusion matrices for all three models, enabling class-level performance analysis.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/output11_2.png}
+  \caption{Confusion matrix comparison for Decision Tree (left), Random Forest (center), and AdaBoost (right). Color intensity indicates prediction accuracy, with diagonal elements representing correct classifications.}
+  \label{fig:ensemble-confusion}
+\end{figure}
+
+\subsection{Discussion}
+The unexpectedly poor performance of AdaBoost compared to both Decision Tree and Random Forest can be attributed to two primary factors: \textbf{overfitting dynamics} and \textbf{noise sensitivity}.
+
+\textbf{Overfitting Analysis:}
+
+\textit{Random Forest's Advantage:} Random Forest combats overfitting through two mechanisms: (1) bootstrap sampling creates diverse training subsets, and (2) random feature selection at each split ensures trees learn different patterns. This diversity leads to ensemble predictions that generalize well to unseen data.
+
+\textit{AdaBoost's Vulnerability:} AdaBoost's sequential training with sample reweighting can lead to overfitting when the dataset contains noise or overlapping class boundaries. As AdaBoost iteratively focuses on misclassified samples, it assigns increasingly high weights to difficult-to-classify instances. In the transit dataset, the boundaries between ``Low,'' ``Medium,'' and ``High'' passenger volumes are inherently fuzzy---the same temporal and spatial conditions can yield varying passenger counts due to external factors. This causes AdaBoost to overfit to noisy samples that may not represent true patterns.
+
+\textbf{Noise Sensitivity:}
+
+\textit{Nature of Transit Data Noise:} Urban transit demand exhibits natural variability due to weather, events, holidays, and unpredictable human behavior. This introduces label noise---instances where the assigned class (based on binned passenger counts) does not perfectly align with the feature values.
+
+\textit{Impact on AdaBoost:} AdaBoost's reweighting mechanism treats all misclassifications equally important, including those caused by noise. When a noisy sample is misclassified, AdaBoost increases its weight, forcing subsequent trees to fit this potentially unlearnable pattern. Over 100 iterations, this accumulates into a model that has memorized noise rather than learned generalizable decision boundaries.
+
+\textit{Random Forest's Noise Robustness:} Random Forest handles noise through averaging. Each tree may overfit to different noisy samples, but the ensemble average smooths out these individual errors. The majority voting mechanism means noisy predictions from individual trees are outvoted by trees that learned correct patterns.
+
+\textbf{Class Boundary Overlap:}
+
+The confusion matrix analysis revealed that AdaBoost particularly struggles with the ``Medium'' class (precision: 0.47, recall: 0.58), which sits between ``Low'' and ``High.'' This middle class has inherently ambiguous boundaries, and AdaBoost's aggressive reweighting amplifies errors at these boundaries. Random Forest's ensemble averaging provides smoother probability estimates near class boundaries, resulting in more robust predictions.
+
+\textbf{Algorithmic Suitability:}
+
+The results suggest that for multi-class classification problems with inherent noise and overlapping class boundaries, \textbf{bagging-based ensembles (Random Forest) outperform boosting-based ensembles (AdaBoost)}. This aligns with theoretical understanding: boosting methods excel when the base learner underfits and noise is minimal, while bagging methods excel when variance reduction is more important than bias reduction.
+
+In conclusion, Random Forest emerges as the optimal choice for passenger volume classification, achieving 81.14\% accuracy through effective variance reduction via ensemble averaging. AdaBoost's poor performance (61.72\%) demonstrates the importance of matching algorithm characteristics to dataset properties---its noise sensitivity and tendency to overfit boundary cases make it unsuitable for the inherently noisy transit demand prediction task.
+
+% End of Ensemble Learning Section
+
+
+\section{Conclusion}
+This study presented a comprehensive data mining analysis of Istanbul's public transit system, processing over 96 million hourly passenger records from March to October 2024. Through systematic preprocessing, feature engineering, and the application of diverse machine learning techniques, we demonstrated how large-scale transit data can be transformed into actionable operational insights.
+
+\textbf{Key Findings:}
+
+\textit{Classification Performance:} The three-class passenger volume classification task (Low, Medium, High) was successfully addressed using mode-specific discretization thresholds. Random Forest achieved the best accuracy at 81.14\%, followed by Neural Network (81.04\%) and Decision Tree (75.52\%). All models significantly exceeded the 70\% threshold and the 33.3\% random baseline. Feature importance analysis confirmed that temporal features---particularly time window ID and cyclical hour encodings---are the most discriminative predictors of passenger demand.
+
+\textit{Regression Accuracy:} The time-window aggregation strategy proved critical for regression performance. By aggregating individual transactions into meaningful spatiotemporal units, Random Forest regression achieved R\textsuperscript{2} = 0.9272 and MAPE = 18.28\%, enabling accurate continuous demand prediction. Spatial features (line, transport mode, district) dominated regression importance, contrasting with classification where temporal features prevailed.
+
+\textit{Time Series Forecasting:} SARIMA$(2,1,3)(0,1,2)_7$ models achieved excellent forecast accuracy with MAPE = 5.83\% for aggregate daily demand. Rail-based transit modes exhibited more predictable patterns (MAPE $<$ 10\%) compared to bus and ferry services, reflecting the regularity of fixed-route, fixed-schedule operations.
+
+\textit{Clustering Insights:} The Hopkins statistic (0.817) confirmed strong clustering tendency in the temporal demand data. K-Means with K=5 identified operationally meaningful clusters: Weekday Peak (07:00--23:00, 17.2M passengers), Weekend/Midday (62\% weekend ratio, 14.6M), Early Morning Transition (06:00--08:00), and separate Weekday/Weekend Night regimes. These clusters directly inform differentiated service strategies.
+
+\textit{Association Rules:} Apriori mining discovered 161 non-trivial association rules linking fare types, transport modes, and demand levels. Notable patterns include the strong association between discounted fare users and off-peak rail travel, and district-specific mode preferences.
+
+\textit{Ensemble Learning:} Comparative analysis revealed that bagging-based ensembles (Random Forest: 81.14\%) substantially outperform boosting-based methods (AdaBoost: 61.72\%) for transit demand prediction. This difference stems from the inherent noise in transit data---caused by weather, events, and human behavior---which AdaBoost's sample reweighting mechanism amplifies rather than mitigates.
+
+\textbf{Practical Implications:}
+
+The analytical framework developed in this study provides Istanbul Metropolitan Municipality with several operational tools:
+\begin{itemize}
+    \item \textbf{Capacity Planning:} The identified temporal clusters enable differentiated resource allocation---maximizing Metro and Metrobus capacity during weekday peaks while optimizing for leisure patterns on weekends.
+    \item \textbf{Demand Forecasting:} SARIMA models with 5.83\% MAPE enable reliable short-term forecasting for crew scheduling and vehicle deployment.
+    \item \textbf{Service Optimization:} Association rules reveal fare-type and mode preferences that can inform targeted marketing and pricing strategies.
+    \item \textbf{Anomaly Detection:} DBSCAN's noise detection capability identifies atypical demand patterns requiring special operational attention.
+\end{itemize}
+
+\textbf{Limitations and Future Work:}
+
+Data quality degradation observed after August 2024 limited time series analysis to five months. Future work should incorporate external variables (weather, events, holidays) to improve prediction accuracy, extend the analysis to origin-destination inference using trip chaining, and explore deep learning architectures (LSTM, Transformer) for sequence modeling. Real-time integration with Istanbul's transit management systems would enable dynamic capacity adjustment based on live demand forecasts.
+
+In summary, this study demonstrates the value of systematic data mining for urban transit management. The combination of classification, regression, clustering, and association mining provides a holistic understanding of Istanbul's transit demand dynamics, establishing a foundation for data-driven public transportation optimization.
+
+
+
+
+% conference papers do not normally have an appendix
+
+
+% use section* for acknowledgment
+\section*{Acknowledgment}
+The authors would like to thank Istanbul Metropolitan Municipality (İBB) for providing open access to the hourly public transport dataset through their Open Data Portal. We also acknowledge the İzmir University of Economics, Department of Computer Engineering for providing the computational resources and academic environment that supported this research.
+
+
+
+
+
+% trigger a \newpage just before the given reference
+% number - used to balance the columns on the last page
+% adjust value as needed - may need tobe readjusted if
+% the document is modified later
+%\IEEEtriggeratref{8}
+% The "triggered" command can be changed if desired:
+%\IEEEtriggercmd{\enlargethispage{-5in}}
+
+% references section
+
+% can use a bibliography generated by BibTeX as a .bbl file
+% BibTeX documentation can be easily obtained at:
+% http://mirror.ctan.org/biblio/bibtex/contrib/doc/
+% The IEEEtran BibTeX style support page is at:
+% http://www.michaelshell.org/tex/ieeetran/bibtex/
+\bibliographystyle{IEEEtran}
+% argument is your BibTeX string definitions and bibliography database(s)
+\bibliography{references}
+%
+% <OR> manually copy in the resultant .bbl file
+% set second argument of \begin to the number of references
+% (used to reserve space for the reference number labels box)
+%\begin{thebibliography}{1}
+
+%\bibitem{IEEEhowto:kopka}
+%H.~Kopka and P.~W. Daly, \emph{A Guide to \LaTeX}, 3rd~ed.\hskip 1em plus
+%  0.5em minus 0.4em\relax Harlow, England: Addison-Wesley, 1999.
+
+%\end{thebibliography}
+
+
+
+
+% that's all folks
+\end{document}
